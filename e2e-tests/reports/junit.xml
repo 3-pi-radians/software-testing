@@ -1,0 +1,1693 @@
+<testsuites id="" name="" tests="209" failures="33" skipped="0" errors="0" time="165.397986">
+<testsuite name="ui/access-control.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="chromium" tests="5" failures="0" skipped="0" time="10.834" errors="0">
+<testcase name="Unauthenticated visitor › TC-UA-01.1 / redirects to /login without a session" classname="ui/access-control.spec.ts" time="1.057">
+</testcase>
+<testcase name="Unauthenticated visitor › TC-UA-01.2 /patients redirects to /login without a session" classname="ui/access-control.spec.ts" time="1.58">
+</testcase>
+<testcase name="STAFF role › TC-UA-02 STAFF sees Edit but not Delete for patients" classname="ui/access-control.spec.ts" time="1.588">
+</testcase>
+<testcase name="STAFF role › TC-UA-03 STAFF DELETE issued from the page context (bypassing the hidden button) → 403" classname="ui/access-control.spec.ts" time="1.583">
+</testcase>
+<testcase name="ADMIN role › TC-UA-04 ADMIN can delete a patient; row removed from patientdb" classname="ui/access-control.spec.ts" time="5.026">
+</testcase>
+</testsuite>
+<testsuite name="ui/auth.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="chromium" tests="7" failures="0" skipped="0" time="11.524" errors="0">
+<testcase name="Registration &amp; authentication › TC-AUTH-01 new user registers via UI, is signed in, and is persisted with a bcrypt hash" classname="ui/auth.spec.ts" time="2.295">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-02 registered user logs in with valid credentials" classname="ui/auth.spec.ts" time="1.444">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-03 logout clears the session and protected pages redirect to login" classname="ui/auth.spec.ts" time="2.239">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-04 wrong password is rejected with a generic error" classname="ui/auth.spec.ts" time="1.12">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-05 unknown email gets the same generic error (no account enumeration)" classname="ui/auth.spec.ts" time="1.155">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-06 duplicate e-mail registration is refused and no second row is written" classname="ui/auth.spec.ts" time="1.203">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-07 login e-mail is case-insensitive" classname="ui/auth.spec.ts" time="2.068">
+</testcase>
+</testsuite>
+<testsuite name="ui/bypass-ui.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="chromium" tests="5" failures="3" skipped="0" time="10.328" errors="0">
+<testcase name="Bypassing client-side constraints › TC-BP-01 patient with EMPTY name and email (required removed) must be rejected by the server" classname="ui/bypass-ui.spec.ts" time="2.392">
+<failure message="bypass-ui.spec.ts:22:7 TC-BP-01 patient with EMPTY name and email (required removed) must be rejected by the server" type="FAILURE">
+<![CDATA[  [chromium] › ui/bypass-ui.spec.ts:22:7 › Bypassing client-side constraints › TC-BP-01 patient with EMPTY name and email (required removed) must be rejected by the server 
+
+    Error: server should answer 400 Bad Request
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      28 |     const resp = page.waitForResponse(patientWrite('POST'));
+      29 |     await page.getByRole('button', { name: /Register Patient/ }).click();
+    > 30 |     expect((await resp).status(), 'server should answer 400 Bad Request').toBe(400);
+         |                                                                           ^
+      31 |     expect(await count()).toBe(before);
+      32 |   });
+      33 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/bypass-ui.spec.ts:30:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-3a2e6-t-be-rejected-by-the-server-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-3a2e6-t-be-rejected-by-the-server-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypassing-client-3a2e6-t-be-rejected-by-the-server-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-3a2e6-t-be-rejected-by-the-server-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-3a2e6-t-be-rejected-by-the-server-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypassing client-side constraints › TC-BP-02 patient with malformed e-mail (type=email removed) must be rejected" classname="ui/bypass-ui.spec.ts" time="2.821">
+<failure message="bypass-ui.spec.ts:34:7 TC-BP-02 patient with malformed e-mail (type=email removed) must be rejected" type="FAILURE">
+<![CDATA[  [chromium] › ui/bypass-ui.spec.ts:34:7 › Bypassing client-side constraints › TC-BP-02 patient with malformed e-mail (type=email removed) must be rejected 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      40 |     const resp = page.waitForResponse(patientWrite('POST'));
+      41 |     await page.getByRole('button', { name: /Register Patient/ }).click();
+    > 42 |     expect((await resp).status()).toBe(400);
+         |                                   ^
+      43 |     expect(await findPatient(bad)).toBeUndefined();
+      44 |   });
+      45 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/bypass-ui.spec.ts:42:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-767d3-il-removed-must-be-rejected-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-767d3-il-removed-must-be-rejected-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypassing-client-767d3-il-removed-must-be-rejected-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-767d3-il-removed-must-be-rejected-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-767d3-il-removed-must-be-rejected-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypassing client-side constraints › TC-BP-03 editing a patient to an EMPTY name (required removed) must be rejected" classname="ui/bypass-ui.spec.ts" time="2.012">
+<failure message="bypass-ui.spec.ts:46:7 TC-BP-03 editing a patient to an EMPTY name (required removed) must be rejected" type="FAILURE">
+<![CDATA[  [chromium] › ui/bypass-ui.spec.ts:46:7 › Bypassing client-side constraints › TC-BP-03 editing a patient to an EMPTY name (required removed) must be rejected 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      52 |     const resp = page.waitForResponse(patientWrite('PUT'));
+      53 |     await page.getByRole('button', { name: /Save Changes/ }).click();
+    > 54 |     expect((await resp).status()).toBe(400);
+         |                                   ^
+      55 |     expect((await patientById(p.id))!.name).toBe(p.name);
+      56 |   });
+      57 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/bypass-ui.spec.ts:54:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-32d7d-ed-removed-must-be-rejected-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-32d7d-ed-removed-must-be-rejected-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypassing-client-32d7d-ed-removed-must-be-rejected-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-32d7d-ed-removed-must-be-rejected-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-32d7d-ed-removed-must-be-rejected-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypassing client-side constraints › TC-BP-04 register request tampered in flight (weak password) is rejected by the server" classname="ui/bypass-ui.spec.ts" time="1.887">
+</testcase>
+<testcase name="Bypassing client-side constraints › TC-BP-05 HTML/script payload in a name is stored but rendered inert (no XSS)" classname="ui/bypass-ui.spec.ts" time="1.216">
+</testcase>
+</testsuite>
+<testsuite name="ui/form-validation.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="chromium" tests="16" failures="0" skipped="0" time="18.78" errors="0">
+<testcase name="Registration form validation › TC-FV-01 empty submission shows an error per field and sends no request" classname="ui/form-validation.spec.ts" time="0.636">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.1 invalid e-mail &quot;plainaddress&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="0.497">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.2 invalid e-mail &quot;user@&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="1.018">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.3 invalid e-mail &quot;@domain.com&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="0.573">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.4 invalid e-mail &quot;user@domain&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="0.88">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.5 invalid e-mail &quot;user@domain.c&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="0.956">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.6 invalid e-mail &quot;us er@domain.com&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="0.934">
+</testcase>
+<testcase name="Registration form validation › TC-FV-03 password length boundary: 7 chars rejected, 8 chars accepted" classname="ui/form-validation.spec.ts" time="1.396">
+</testcase>
+<testcase name="Registration form validation › TC-FV-04 password without a digit is rejected" classname="ui/form-validation.spec.ts" time="0.524">
+</testcase>
+<testcase name="Registration form validation › TC-FV-05 mismatched confirmation is rejected" classname="ui/form-validation.spec.ts" time="0.605">
+</testcase>
+<testcase name="Registration form validation › TC-FV-06 single-character name (below boundary) is rejected" classname="ui/form-validation.spec.ts" time="1.081">
+</testcase>
+<testcase name="Login form validation › TC-FV-07 empty login form is blocked by the browser (required fields)" classname="ui/form-validation.spec.ts" time="0.575">
+</testcase>
+<testcase name="Patient form validation › TC-FV-08 patient form: missing name is blocked and nothing is POSTed" classname="ui/form-validation.spec.ts" time="2.969">
+</testcase>
+<testcase name="Patient form validation › TC-FV-09 patient form: malformed e-mail is blocked (type=email)" classname="ui/form-validation.spec.ts" time="2.251">
+</testcase>
+<testcase name="Patient form validation › TC-FV-10 edit form: clearing the required name blocks the save (no PUT sent)" classname="ui/form-validation.spec.ts" time="2.198">
+</testcase>
+<testcase name="Login form validation (type=email) › TC-FV-11 login with a malformed e-mail is blocked by the browser" classname="ui/form-validation.spec.ts" time="1.687">
+</testcase>
+</testsuite>
+<testsuite name="ui/network.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="chromium" tests="10" failures="3" skipped="0" time="39.527" errors="0">
+<testcase name="Network failures › TC-NF-01 patient list request dropped → error toast, page stays usable" classname="ui/network.spec.ts" time="0.682">
+</testcase>
+<testcase name="Network failures › TC-NF-02 create patient → HTTP 503 → error toast, modal kept, nothing persisted" classname="ui/network.spec.ts" time="2.215">
+</testcase>
+<testcase name="Network failures › TC-NF-03 browser goes offline during submit → error, then succeeds after reconnect" classname="ui/network.spec.ts" time="2.287">
+</testcase>
+<testcase name="Network failures › TC-NF-04 server unreachable at login → connection error message" classname="ui/network.spec.ts" time="0.958">
+</testcase>
+<testcase name="Network failures › TC-NF-05 edit patient → HTTP 500 → error toast, record unchanged in patientdb" classname="ui/network.spec.ts" time="2.371">
+</testcase>
+<testcase name="Network failures › TC-NF-06 slow network (3 s latency) → spinner first, then data" classname="ui/network.spec.ts" time="4.578">
+</testcase>
+<testcase name="Network failures › TC-NF-07 register → server unreachable → connection error, user stays on the form" classname="ui/network.spec.ts" time="0.938">
+</testcase>
+<testcase name="Network failures › TC-NF-08 patient list → HTTP 500 must show an error, not &quot;No patients registered yet&quot;" classname="ui/network.spec.ts" time="5.522">
+<failure message="network.spec.ts:101:7 TC-NF-08 patient list → HTTP 500 must show an error, not &quot;No patients registered yet&quot;" type="FAILURE">
+<![CDATA[  [chromium] › ui/network.spec.ts:101:7 › Network failures › TC-NF-08 patient list → HTTP 500 must show an error, not "No patients registered yet" 
+
+    Error: Timed out 5000ms waiting for expect(locator).toBeVisible()
+
+    Locator: locator('.toast.error')
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 5000ms
+      - waiting for locator('.toast.error')
+
+
+      103 |       r.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"db down"}' }));
+      104 |     await page.goto('/patients');
+    > 105 |     await expect(toast(page, 'error')).toBeVisible({ timeout: 5000 });
+          |                                        ^
+      106 |     await expect(page.getByText('No patients registered yet')).toHaveCount(0);
+      107 |   });
+      108 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/network.spec.ts:105:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-5f167-No-patients-registered-yet--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-5f167-No-patients-registered-yet--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/network-Network-failures-T-5f167-No-patients-registered-yet--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/network-Network-failures-T-5f167-No-patients-registered-yet--chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/network-Network-failures-T-5f167-No-patients-registered-yet--chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Network failures › TC-NF-09 dashboard with failing patient API must signal the failure (not show 0)" classname="ui/network.spec.ts" time="5.609">
+<failure message="network.spec.ts:109:7 TC-NF-09 dashboard with failing patient API must signal the failure (not show 0)" type="FAILURE">
+<![CDATA[  [chromium] › ui/network.spec.ts:109:7 › Network failures › TC-NF-09 dashboard with failing patient API must signal the failure (not show 0) 
+
+    Error: Timed out 5000ms waiting for expect(locator).toBeVisible()
+
+    Locator: locator('main .toast.error, main .error-alert, main [role="alert"]')
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 5000ms
+      - waiting for locator('main .toast.error, main .error-alert, main [role="alert"]')
+
+
+      114 |     // Expected: some error indication instead of silently reporting 0 patients.
+      115 |     // (Next.js injects a hidden <next-route-announcer role="alert">, so match app-level error UI only.)
+    > 116 |     await expect(page.locator('main .toast.error, main .error-alert, main [role="alert"]')).toBeVisible({ timeout: 5000 });
+          |                                                                                             ^
+      117 |   });
+      118 |
+      119 |   test.describe('as ADMIN', () => {
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/network.spec.ts:116:93
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-4ec80-nal-the-failure-not-show-0--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-4ec80-nal-the-failure-not-show-0--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/network-Network-failures-T-4ec80-nal-the-failure-not-show-0--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/network-Network-failures-T-4ec80-nal-the-failure-not-show-0--chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/network-Network-failures-T-4ec80-nal-the-failure-not-show-0--chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Network failures › as ADMIN › TC-NF-10 delete patient → HTTP 500 → user must see an error, record kept" classname="ui/network.spec.ts" time="14.367">
+<failure message="network.spec.ts:122:9 TC-NF-10 delete patient → HTTP 500 → user must see an error, record kept" type="FAILURE">
+<![CDATA[  [chromium] › ui/network.spec.ts:122:9 › Network failures › as ADMIN › TC-NF-10 delete patient → HTTP 500 → user must see an error, record kept 
+
+    Error: Timed out 10000ms waiting for expect(locator).toBeVisible()
+
+    Locator: locator('.toast.error')
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 10000ms
+      - waiting for locator('.toast.error')
+
+
+      127 |       await page.getByRole('button', { name: `Delete ${p.name}` }).click();
+      128 |       expect(await patientById(p.id)).toBeTruthy();
+    > 129 |       await expect(toast(page, 'error')).toBeVisible();
+          |                                          ^
+      130 |       await expect(toast(page, 'success')).toHaveCount(0);
+      131 |     });
+      132 |   });
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/network.spec.ts:129:42
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/network-Network-failures-a-029db-st-see-an-error-record-kept-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/network-Network-failures-a-029db-st-see-an-error-record-kept-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/network-Network-failures-a-029db-st-see-an-error-record-kept-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/network-Network-failures-a-029db-st-see-an-error-record-kept-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/network-Network-failures-a-029db-st-see-an-error-record-kept-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="ui/session.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="chromium" tests="10" failures="1" skipped="0" time="19.13" errors="0">
+<testcase name="Session-data manipulation › TC-SD-01 corrupted token signature → API 401 → user sent to login, session cleared" classname="ui/session.spec.ts" time="0.737">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-02 privilege escalation: role claim edited to ADMIN without re-signing is rejected" classname="ui/session.spec.ts" time="0.376">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-03 expired token is detected client-side; no protected API call is made" classname="ui/session.spec.ts" time="0.392">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-04 token signed with a different secret is rejected" classname="ui/session.spec.ts" time="0.448">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-05 unsigned alg:&quot;none&quot; token is rejected" classname="ui/session.spec.ts" time="0.416">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-06 garbage token value sends the user to login" classname="ui/session.spec.ts" time="0.486">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-07 token removed mid-session → next protected navigation redirects to login" classname="ui/session.spec.ts" time="1.04">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-08 valid session survives a reload and is shared with a new tab" classname="ui/session.spec.ts" time="1.09">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-09 sessions are isolated: a fresh browser context is not logged in" classname="ui/session.spec.ts" time="0.52">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-10 tampered mc_user role reveals Delete to a STAFF user, but the server refuses and the UI must report it" classname="ui/session.spec.ts" time="13.625">
+<failure message="session.spec.ts:95:7 TC-SD-10 tampered mc_user role reveals Delete to a STAFF user, but the server refuses and the UI must report it" type="FAILURE">
+<![CDATA[  [chromium] › ui/session.spec.ts:95:7 › Session-data manipulation › TC-SD-10 tampered mc_user role reveals Delete to a STAFF user, but the server refuses and the UI must report it 
+
+    Error: Timed out 10000ms waiting for expect(locator).toBeVisible()
+
+    Locator: locator('.toast.error')
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 10000ms
+      - waiting for locator('.toast.error')
+
+
+      108 |     expect(await patientById(patient.id), 'patient must still exist').toBeTruthy();
+      109 |     // Expected: an error message; the user must not be told the delete succeeded.
+    > 110 |     await expect(toast(page, 'error')).toBeVisible();
+          |                                        ^
+      111 |     await expect(toast(page, 'success')).toHaveCount(0);
+      112 |   });
+      113 | });
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/session.spec.ts:110:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/session-Session-data-manip-cf23c-s-and-the-UI-must-report-it-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/session-Session-data-manip-cf23c-s-and-the-UI-must-report-it-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/session-Session-data-manip-cf23c-s-and-the-UI-must-report-it-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/session-Session-data-manip-cf23c-s-and-the-UI-must-report-it-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/session-Session-data-manip-cf23c-s-and-the-UI-must-report-it-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="ui/workflows.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="chromium" tests="5" failures="0" skipped="0" time="8.969" errors="0">
+<testcase name="Patient records CRUD (as STAFF) › TC-WF-01 add patient via UI → listed in table and stored in patientdb" classname="ui/workflows.spec.ts" time="1.72">
+</testcase>
+<testcase name="Patient records CRUD (as STAFF) › TC-WF-02 edit existing patient via UI → table and patientdb updated" classname="ui/workflows.spec.ts" time="1.667">
+</testcase>
+<testcase name="Patient records CRUD (as STAFF) › TC-WF-03 search filters the patient table" classname="ui/workflows.spec.ts" time="0.684">
+</testcase>
+<testcase name="Patient records CRUD (as STAFF) › TC-WF-04 dashboard total matches patientdb and lists a newly added patient" classname="ui/workflows.spec.ts" time="0.876">
+</testcase>
+<testcase name="Critical journey: register → add → edit → sign out → sign in › TC-WF-05 newly registered user manages a patient record across sessions" classname="ui/workflows.spec.ts" time="4.022">
+<properties>
+<property name="slow" value="">
+</property>
+</properties>
+</testcase>
+</testsuite>
+<testsuite name="ui/access-control.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="firefox" tests="5" failures="0" skipped="0" time="19.082" errors="0">
+<testcase name="Unauthenticated visitor › TC-UA-01.1 / redirects to /login without a session" classname="ui/access-control.spec.ts" time="3.229">
+</testcase>
+<testcase name="Unauthenticated visitor › TC-UA-01.2 /patients redirects to /login without a session" classname="ui/access-control.spec.ts" time="3.152">
+</testcase>
+<testcase name="STAFF role › TC-UA-02 STAFF sees Edit but not Delete for patients" classname="ui/access-control.spec.ts" time="5.561">
+</testcase>
+<testcase name="STAFF role › TC-UA-03 STAFF DELETE issued from the page context (bypassing the hidden button) → 403" classname="ui/access-control.spec.ts" time="3.371">
+</testcase>
+<testcase name="ADMIN role › TC-UA-04 ADMIN can delete a patient; row removed from patientdb" classname="ui/access-control.spec.ts" time="3.769">
+</testcase>
+</testsuite>
+<testsuite name="ui/auth.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="firefox" tests="7" failures="0" skipped="0" time="18.571" errors="0">
+<testcase name="Registration &amp; authentication › TC-AUTH-01 new user registers via UI, is signed in, and is persisted with a bcrypt hash" classname="ui/auth.spec.ts" time="5.079">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-02 registered user logs in with valid credentials" classname="ui/auth.spec.ts" time="2.355">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-03 logout clears the session and protected pages redirect to login" classname="ui/auth.spec.ts" time="3.116">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-04 wrong password is rejected with a generic error" classname="ui/auth.spec.ts" time="1.841">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-05 unknown email gets the same generic error (no account enumeration)" classname="ui/auth.spec.ts" time="1.872">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-06 duplicate e-mail registration is refused and no second row is written" classname="ui/auth.spec.ts" time="1.97">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-07 login e-mail is case-insensitive" classname="ui/auth.spec.ts" time="2.338">
+</testcase>
+</testsuite>
+<testsuite name="ui/bypass-ui.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="firefox" tests="5" failures="3" skipped="0" time="22.949" errors="0">
+<testcase name="Bypassing client-side constraints › TC-BP-01 patient with EMPTY name and email (required removed) must be rejected by the server" classname="ui/bypass-ui.spec.ts" time="4.678">
+<failure message="bypass-ui.spec.ts:22:7 TC-BP-01 patient with EMPTY name and email (required removed) must be rejected by the server" type="FAILURE">
+<![CDATA[  [firefox] › ui/bypass-ui.spec.ts:22:7 › Bypassing client-side constraints › TC-BP-01 patient with EMPTY name and email (required removed) must be rejected by the server 
+
+    Error: server should answer 400 Bad Request
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      28 |     const resp = page.waitForResponse(patientWrite('POST'));
+      29 |     await page.getByRole('button', { name: /Register Patient/ }).click();
+    > 30 |     expect((await resp).status(), 'server should answer 400 Bad Request').toBe(400);
+         |                                                                           ^
+      31 |     expect(await count()).toBe(before);
+      32 |   });
+      33 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/bypass-ui.spec.ts:30:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-3a2e6-t-be-rejected-by-the-server-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-3a2e6-t-be-rejected-by-the-server-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypassing-client-3a2e6-t-be-rejected-by-the-server-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-3a2e6-t-be-rejected-by-the-server-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-3a2e6-t-be-rejected-by-the-server-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypassing client-side constraints › TC-BP-02 patient with malformed e-mail (type=email removed) must be rejected" classname="ui/bypass-ui.spec.ts" time="5.784">
+<failure message="bypass-ui.spec.ts:34:7 TC-BP-02 patient with malformed e-mail (type=email removed) must be rejected" type="FAILURE">
+<![CDATA[  [firefox] › ui/bypass-ui.spec.ts:34:7 › Bypassing client-side constraints › TC-BP-02 patient with malformed e-mail (type=email removed) must be rejected 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      40 |     const resp = page.waitForResponse(patientWrite('POST'));
+      41 |     await page.getByRole('button', { name: /Register Patient/ }).click();
+    > 42 |     expect((await resp).status()).toBe(400);
+         |                                   ^
+      43 |     expect(await findPatient(bad)).toBeUndefined();
+      44 |   });
+      45 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/bypass-ui.spec.ts:42:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-767d3-il-removed-must-be-rejected-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-767d3-il-removed-must-be-rejected-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypassing-client-767d3-il-removed-must-be-rejected-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-767d3-il-removed-must-be-rejected-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-767d3-il-removed-must-be-rejected-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypassing client-side constraints › TC-BP-03 editing a patient to an EMPTY name (required removed) must be rejected" classname="ui/bypass-ui.spec.ts" time="5.698">
+<failure message="bypass-ui.spec.ts:46:7 TC-BP-03 editing a patient to an EMPTY name (required removed) must be rejected" type="FAILURE">
+<![CDATA[  [firefox] › ui/bypass-ui.spec.ts:46:7 › Bypassing client-side constraints › TC-BP-03 editing a patient to an EMPTY name (required removed) must be rejected 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      52 |     const resp = page.waitForResponse(patientWrite('PUT'));
+      53 |     await page.getByRole('button', { name: /Save Changes/ }).click();
+    > 54 |     expect((await resp).status()).toBe(400);
+         |                                   ^
+      55 |     expect((await patientById(p.id))!.name).toBe(p.name);
+      56 |   });
+      57 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/bypass-ui.spec.ts:54:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-32d7d-ed-removed-must-be-rejected-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-32d7d-ed-removed-must-be-rejected-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypassing-client-32d7d-ed-removed-must-be-rejected-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-32d7d-ed-removed-must-be-rejected-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-32d7d-ed-removed-must-be-rejected-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypassing client-side constraints › TC-BP-04 register request tampered in flight (weak password) is rejected by the server" classname="ui/bypass-ui.spec.ts" time="3.752">
+</testcase>
+<testcase name="Bypassing client-side constraints › TC-BP-05 HTML/script payload in a name is stored but rendered inert (no XSS)" classname="ui/bypass-ui.spec.ts" time="3.037">
+</testcase>
+</testsuite>
+<testsuite name="ui/form-validation.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="firefox" tests="16" failures="0" skipped="0" time="39.734" errors="0">
+<testcase name="Registration form validation › TC-FV-01 empty submission shows an error per field and sends no request" classname="ui/form-validation.spec.ts" time="1.387">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.1 invalid e-mail &quot;plainaddress&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="0.956">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.2 invalid e-mail &quot;user@&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="3.306">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.3 invalid e-mail &quot;@domain.com&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="3.387">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.4 invalid e-mail &quot;user@domain&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="1.219">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.5 invalid e-mail &quot;user@domain.c&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="1.306">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.6 invalid e-mail &quot;us er@domain.com&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="1.392">
+</testcase>
+<testcase name="Registration form validation › TC-FV-03 password length boundary: 7 chars rejected, 8 chars accepted" classname="ui/form-validation.spec.ts" time="2.373">
+</testcase>
+<testcase name="Registration form validation › TC-FV-04 password without a digit is rejected" classname="ui/form-validation.spec.ts" time="1.262">
+</testcase>
+<testcase name="Registration form validation › TC-FV-05 mismatched confirmation is rejected" classname="ui/form-validation.spec.ts" time="1.554">
+</testcase>
+<testcase name="Registration form validation › TC-FV-06 single-character name (below boundary) is rejected" classname="ui/form-validation.spec.ts" time="1.195">
+</testcase>
+<testcase name="Login form validation › TC-FV-07 empty login form is blocked by the browser (required fields)" classname="ui/form-validation.spec.ts" time="1.201">
+</testcase>
+<testcase name="Patient form validation › TC-FV-08 patient form: missing name is blocked and nothing is POSTed" classname="ui/form-validation.spec.ts" time="5.863">
+</testcase>
+<testcase name="Patient form validation › TC-FV-09 patient form: malformed e-mail is blocked (type=email)" classname="ui/form-validation.spec.ts" time="5.703">
+</testcase>
+<testcase name="Patient form validation › TC-FV-10 edit form: clearing the required name blocks the save (no PUT sent)" classname="ui/form-validation.spec.ts" time="5.636">
+</testcase>
+<testcase name="Login form validation (type=email) › TC-FV-11 login with a malformed e-mail is blocked by the browser" classname="ui/form-validation.spec.ts" time="1.994">
+</testcase>
+</testsuite>
+<testsuite name="ui/network.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="firefox" tests="10" failures="3" skipped="0" time="59.782" errors="0">
+<testcase name="Network failures › TC-NF-01 patient list request dropped → error toast, page stays usable" classname="ui/network.spec.ts" time="2.226">
+</testcase>
+<testcase name="Network failures › TC-NF-02 create patient → HTTP 503 → error toast, modal kept, nothing persisted" classname="ui/network.spec.ts" time="5.072">
+</testcase>
+<testcase name="Network failures › TC-NF-03 browser goes offline during submit → error, then succeeds after reconnect" classname="ui/network.spec.ts" time="4.719">
+</testcase>
+<testcase name="Network failures › TC-NF-04 server unreachable at login → connection error message" classname="ui/network.spec.ts" time="3.833">
+</testcase>
+<testcase name="Network failures › TC-NF-05 edit patient → HTTP 500 → error toast, record unchanged in patientdb" classname="ui/network.spec.ts" time="4.324">
+</testcase>
+<testcase name="Network failures › TC-NF-06 slow network (3 s latency) → spinner first, then data" classname="ui/network.spec.ts" time="4.469">
+</testcase>
+<testcase name="Network failures › TC-NF-07 register → server unreachable → connection error, user stays on the form" classname="ui/network.spec.ts" time="4.024">
+</testcase>
+<testcase name="Network failures › TC-NF-08 patient list → HTTP 500 must show an error, not &quot;No patients registered yet&quot;" classname="ui/network.spec.ts" time="6.783">
+<failure message="network.spec.ts:101:7 TC-NF-08 patient list → HTTP 500 must show an error, not &quot;No patients registered yet&quot;" type="FAILURE">
+<![CDATA[  [firefox] › ui/network.spec.ts:101:7 › Network failures › TC-NF-08 patient list → HTTP 500 must show an error, not "No patients registered yet" 
+
+    Error: Timed out 5000ms waiting for expect(locator).toBeVisible()
+
+    Locator: locator('.toast.error')
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 5000ms
+      - waiting for locator('.toast.error')
+
+
+      103 |       r.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"db down"}' }));
+      104 |     await page.goto('/patients');
+    > 105 |     await expect(toast(page, 'error')).toBeVisible({ timeout: 5000 });
+          |                                        ^
+      106 |     await expect(page.getByText('No patients registered yet')).toHaveCount(0);
+      107 |   });
+      108 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/network.spec.ts:105:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-5f167-No-patients-registered-yet--firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-5f167-No-patients-registered-yet--firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/network-Network-failures-T-5f167-No-patients-registered-yet--firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/network-Network-failures-T-5f167-No-patients-registered-yet--firefox/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/network-Network-failures-T-5f167-No-patients-registered-yet--firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Network failures › TC-NF-09 dashboard with failing patient API must signal the failure (not show 0)" classname="ui/network.spec.ts" time="9.124">
+<failure message="network.spec.ts:109:7 TC-NF-09 dashboard with failing patient API must signal the failure (not show 0)" type="FAILURE">
+<![CDATA[  [firefox] › ui/network.spec.ts:109:7 › Network failures › TC-NF-09 dashboard with failing patient API must signal the failure (not show 0) 
+
+    Error: Timed out 5000ms waiting for expect(locator).toBeVisible()
+
+    Locator: locator('main .toast.error, main .error-alert, main [role="alert"]')
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 5000ms
+      - waiting for locator('main .toast.error, main .error-alert, main [role="alert"]')
+
+
+      114 |     // Expected: some error indication instead of silently reporting 0 patients.
+      115 |     // (Next.js injects a hidden <next-route-announcer role="alert">, so match app-level error UI only.)
+    > 116 |     await expect(page.locator('main .toast.error, main .error-alert, main [role="alert"]')).toBeVisible({ timeout: 5000 });
+          |                                                                                             ^
+      117 |   });
+      118 |
+      119 |   test.describe('as ADMIN', () => {
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/network.spec.ts:116:93
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-4ec80-nal-the-failure-not-show-0--firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-4ec80-nal-the-failure-not-show-0--firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/network-Network-failures-T-4ec80-nal-the-failure-not-show-0--firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/network-Network-failures-T-4ec80-nal-the-failure-not-show-0--firefox/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/network-Network-failures-T-4ec80-nal-the-failure-not-show-0--firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Network failures › as ADMIN › TC-NF-10 delete patient → HTTP 500 → user must see an error, record kept" classname="ui/network.spec.ts" time="15.208">
+<failure message="network.spec.ts:122:9 TC-NF-10 delete patient → HTTP 500 → user must see an error, record kept" type="FAILURE">
+<![CDATA[  [firefox] › ui/network.spec.ts:122:9 › Network failures › as ADMIN › TC-NF-10 delete patient → HTTP 500 → user must see an error, record kept 
+
+    Error: Timed out 10000ms waiting for expect(locator).toBeVisible()
+
+    Locator: locator('.toast.error')
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 10000ms
+      - waiting for locator('.toast.error')
+
+
+      127 |       await page.getByRole('button', { name: `Delete ${p.name}` }).click();
+      128 |       expect(await patientById(p.id)).toBeTruthy();
+    > 129 |       await expect(toast(page, 'error')).toBeVisible();
+          |                                          ^
+      130 |       await expect(toast(page, 'success')).toHaveCount(0);
+      131 |     });
+      132 |   });
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/network.spec.ts:129:42
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/network-Network-failures-a-029db-st-see-an-error-record-kept-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/network-Network-failures-a-029db-st-see-an-error-record-kept-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/network-Network-failures-a-029db-st-see-an-error-record-kept-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/network-Network-failures-a-029db-st-see-an-error-record-kept-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/network-Network-failures-a-029db-st-see-an-error-record-kept-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="ui/session.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="firefox" tests="10" failures="1" skipped="0" time="26.315" errors="0">
+<testcase name="Session-data manipulation › TC-SD-01 corrupted token signature → API 401 → user sent to login, session cleared" classname="ui/session.spec.ts" time="0.769">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-02 privilege escalation: role claim edited to ADMIN without re-signing is rejected" classname="ui/session.spec.ts" time="0.657">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-03 expired token is detected client-side; no protected API call is made" classname="ui/session.spec.ts" time="0.659">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-04 token signed with a different secret is rejected" classname="ui/session.spec.ts" time="0.659">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-05 unsigned alg:&quot;none&quot; token is rejected" classname="ui/session.spec.ts" time="0.749">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-06 garbage token value sends the user to login" classname="ui/session.spec.ts" time="0.992">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-07 token removed mid-session → next protected navigation redirects to login" classname="ui/session.spec.ts" time="2.049">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-08 valid session survives a reload and is shared with a new tab" classname="ui/session.spec.ts" time="3.294">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-09 sessions are isolated: a fresh browser context is not logged in" classname="ui/session.spec.ts" time="2.415">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-10 tampered mc_user role reveals Delete to a STAFF user, but the server refuses and the UI must report it" classname="ui/session.spec.ts" time="14.072">
+<failure message="session.spec.ts:95:7 TC-SD-10 tampered mc_user role reveals Delete to a STAFF user, but the server refuses and the UI must report it" type="FAILURE">
+<![CDATA[  [firefox] › ui/session.spec.ts:95:7 › Session-data manipulation › TC-SD-10 tampered mc_user role reveals Delete to a STAFF user, but the server refuses and the UI must report it 
+
+    Error: Timed out 10000ms waiting for expect(locator).toBeVisible()
+
+    Locator: locator('.toast.error')
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 10000ms
+      - waiting for locator('.toast.error')
+
+
+      108 |     expect(await patientById(patient.id), 'patient must still exist').toBeTruthy();
+      109 |     // Expected: an error message; the user must not be told the delete succeeded.
+    > 110 |     await expect(toast(page, 'error')).toBeVisible();
+          |                                        ^
+      111 |     await expect(toast(page, 'success')).toHaveCount(0);
+      112 |   });
+      113 | });
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/session.spec.ts:110:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/session-Session-data-manip-cf23c-s-and-the-UI-must-report-it-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/session-Session-data-manip-cf23c-s-and-the-UI-must-report-it-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/session-Session-data-manip-cf23c-s-and-the-UI-must-report-it-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/session-Session-data-manip-cf23c-s-and-the-UI-must-report-it-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/session-Session-data-manip-cf23c-s-and-the-UI-must-report-it-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="ui/workflows.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="firefox" tests="5" failures="0" skipped="0" time="26.361" errors="0">
+<testcase name="Patient records CRUD (as STAFF) › TC-WF-01 add patient via UI → listed in table and stored in patientdb" classname="ui/workflows.spec.ts" time="6.463">
+</testcase>
+<testcase name="Patient records CRUD (as STAFF) › TC-WF-02 edit existing patient via UI → table and patientdb updated" classname="ui/workflows.spec.ts" time="5.399">
+</testcase>
+<testcase name="Patient records CRUD (as STAFF) › TC-WF-03 search filters the patient table" classname="ui/workflows.spec.ts" time="2.134">
+</testcase>
+<testcase name="Patient records CRUD (as STAFF) › TC-WF-04 dashboard total matches patientdb and lists a newly added patient" classname="ui/workflows.spec.ts" time="2.459">
+</testcase>
+<testcase name="Critical journey: register → add → edit → sign out → sign in › TC-WF-05 newly registered user manages a patient record across sessions" classname="ui/workflows.spec.ts" time="9.906">
+<properties>
+<property name="slow" value="">
+</property>
+</properties>
+</testcase>
+</testsuite>
+<testsuite name="ui/access-control.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="webkit" tests="5" failures="0" skipped="0" time="11.687" errors="0">
+<testcase name="Unauthenticated visitor › TC-UA-01.1 / redirects to /login without a session" classname="ui/access-control.spec.ts" time="2.333">
+</testcase>
+<testcase name="Unauthenticated visitor › TC-UA-01.2 /patients redirects to /login without a session" classname="ui/access-control.spec.ts" time="1.322">
+</testcase>
+<testcase name="STAFF role › TC-UA-02 STAFF sees Edit but not Delete for patients" classname="ui/access-control.spec.ts" time="2.238">
+</testcase>
+<testcase name="STAFF role › TC-UA-03 STAFF DELETE issued from the page context (bypassing the hidden button) → 403" classname="ui/access-control.spec.ts" time="2.256">
+</testcase>
+<testcase name="ADMIN role › TC-UA-04 ADMIN can delete a patient; row removed from patientdb" classname="ui/access-control.spec.ts" time="3.538">
+</testcase>
+</testsuite>
+<testsuite name="ui/auth.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="webkit" tests="7" failures="0" skipped="0" time="12.946" errors="0">
+<testcase name="Registration &amp; authentication › TC-AUTH-01 new user registers via UI, is signed in, and is persisted with a bcrypt hash" classname="ui/auth.spec.ts" time="1.916">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-02 registered user logs in with valid credentials" classname="ui/auth.spec.ts" time="2.705">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-03 logout clears the session and protected pages redirect to login" classname="ui/auth.spec.ts" time="2.145">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-04 wrong password is rejected with a generic error" classname="ui/auth.spec.ts" time="1.783">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-05 unknown email gets the same generic error (no account enumeration)" classname="ui/auth.spec.ts" time="1.137">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-06 duplicate e-mail registration is refused and no second row is written" classname="ui/auth.spec.ts" time="1.439">
+</testcase>
+<testcase name="Registration &amp; authentication › TC-AUTH-07 login e-mail is case-insensitive" classname="ui/auth.spec.ts" time="1.821">
+</testcase>
+</testsuite>
+<testsuite name="ui/bypass-ui.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="webkit" tests="5" failures="3" skipped="0" time="19.791" errors="0">
+<testcase name="Bypassing client-side constraints › TC-BP-01 patient with EMPTY name and email (required removed) must be rejected by the server" classname="ui/bypass-ui.spec.ts" time="3.909">
+<failure message="bypass-ui.spec.ts:22:7 TC-BP-01 patient with EMPTY name and email (required removed) must be rejected by the server" type="FAILURE">
+<![CDATA[  [webkit] › ui/bypass-ui.spec.ts:22:7 › Bypassing client-side constraints › TC-BP-01 patient with EMPTY name and email (required removed) must be rejected by the server 
+
+    Error: server should answer 400 Bad Request
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      28 |     const resp = page.waitForResponse(patientWrite('POST'));
+      29 |     await page.getByRole('button', { name: /Register Patient/ }).click();
+    > 30 |     expect((await resp).status(), 'server should answer 400 Bad Request').toBe(400);
+         |                                                                           ^
+      31 |     expect(await count()).toBe(before);
+      32 |   });
+      33 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/bypass-ui.spec.ts:30:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-3a2e6-t-be-rejected-by-the-server-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-3a2e6-t-be-rejected-by-the-server-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypassing-client-3a2e6-t-be-rejected-by-the-server-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-3a2e6-t-be-rejected-by-the-server-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-3a2e6-t-be-rejected-by-the-server-webkit/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypassing client-side constraints › TC-BP-02 patient with malformed e-mail (type=email removed) must be rejected" classname="ui/bypass-ui.spec.ts" time="4.142">
+<failure message="bypass-ui.spec.ts:34:7 TC-BP-02 patient with malformed e-mail (type=email removed) must be rejected" type="FAILURE">
+<![CDATA[  [webkit] › ui/bypass-ui.spec.ts:34:7 › Bypassing client-side constraints › TC-BP-02 patient with malformed e-mail (type=email removed) must be rejected 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      40 |     const resp = page.waitForResponse(patientWrite('POST'));
+      41 |     await page.getByRole('button', { name: /Register Patient/ }).click();
+    > 42 |     expect((await resp).status()).toBe(400);
+         |                                   ^
+      43 |     expect(await findPatient(bad)).toBeUndefined();
+      44 |   });
+      45 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/bypass-ui.spec.ts:42:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-767d3-il-removed-must-be-rejected-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-767d3-il-removed-must-be-rejected-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypassing-client-767d3-il-removed-must-be-rejected-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-767d3-il-removed-must-be-rejected-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-767d3-il-removed-must-be-rejected-webkit/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypassing client-side constraints › TC-BP-03 editing a patient to an EMPTY name (required removed) must be rejected" classname="ui/bypass-ui.spec.ts" time="3.805">
+<failure message="bypass-ui.spec.ts:46:7 TC-BP-03 editing a patient to an EMPTY name (required removed) must be rejected" type="FAILURE">
+<![CDATA[  [webkit] › ui/bypass-ui.spec.ts:46:7 › Bypassing client-side constraints › TC-BP-03 editing a patient to an EMPTY name (required removed) must be rejected 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      52 |     const resp = page.waitForResponse(patientWrite('PUT'));
+      53 |     await page.getByRole('button', { name: /Save Changes/ }).click();
+    > 54 |     expect((await resp).status()).toBe(400);
+         |                                   ^
+      55 |     expect((await patientById(p.id))!.name).toBe(p.name);
+      56 |   });
+      57 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/bypass-ui.spec.ts:54:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-32d7d-ed-removed-must-be-rejected-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-ui-Bypassing-client-32d7d-ed-removed-must-be-rejected-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-ui-Bypassing-client-32d7d-ed-removed-must-be-rejected-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-32d7d-ed-removed-must-be-rejected-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/bypass-ui-Bypassing-client-32d7d-ed-removed-must-be-rejected-webkit/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypassing client-side constraints › TC-BP-04 register request tampered in flight (weak password) is rejected by the server" classname="ui/bypass-ui.spec.ts" time="3.027">
+</testcase>
+<testcase name="Bypassing client-side constraints › TC-BP-05 HTML/script payload in a name is stored but rendered inert (no XSS)" classname="ui/bypass-ui.spec.ts" time="4.908">
+</testcase>
+</testsuite>
+<testsuite name="ui/form-validation.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="webkit" tests="16" failures="0" skipped="0" time="51.907" errors="0">
+<testcase name="Registration form validation › TC-FV-01 empty submission shows an error per field and sends no request" classname="ui/form-validation.spec.ts" time="3.174">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.1 invalid e-mail &quot;plainaddress&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="0.857">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.2 invalid e-mail &quot;user@&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="3.239">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.3 invalid e-mail &quot;@domain.com&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="0.981">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.4 invalid e-mail &quot;user@domain&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="2.752">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.5 invalid e-mail &quot;user@domain.c&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="3.217">
+</testcase>
+<testcase name="Registration form validation › TC-FV-02.6 invalid e-mail &quot;us er@domain.com&quot; is rejected client-side" classname="ui/form-validation.spec.ts" time="3.281">
+</testcase>
+<testcase name="Registration form validation › TC-FV-03 password length boundary: 7 chars rejected, 8 chars accepted" classname="ui/form-validation.spec.ts" time="6.542">
+</testcase>
+<testcase name="Registration form validation › TC-FV-04 password without a digit is rejected" classname="ui/form-validation.spec.ts" time="3.117">
+</testcase>
+<testcase name="Registration form validation › TC-FV-05 mismatched confirmation is rejected" classname="ui/form-validation.spec.ts" time="3.352">
+</testcase>
+<testcase name="Registration form validation › TC-FV-06 single-character name (below boundary) is rejected" classname="ui/form-validation.spec.ts" time="2.781">
+</testcase>
+<testcase name="Login form validation › TC-FV-07 empty login form is blocked by the browser (required fields)" classname="ui/form-validation.spec.ts" time="2.038">
+</testcase>
+<testcase name="Patient form validation › TC-FV-08 patient form: missing name is blocked and nothing is POSTed" classname="ui/form-validation.spec.ts" time="4.82">
+</testcase>
+<testcase name="Patient form validation › TC-FV-09 patient form: malformed e-mail is blocked (type=email)" classname="ui/form-validation.spec.ts" time="4.775">
+</testcase>
+<testcase name="Patient form validation › TC-FV-10 edit form: clearing the required name blocks the save (no PUT sent)" classname="ui/form-validation.spec.ts" time="4.467">
+</testcase>
+<testcase name="Login form validation (type=email) › TC-FV-11 login with a malformed e-mail is blocked by the browser" classname="ui/form-validation.spec.ts" time="2.514">
+</testcase>
+</testsuite>
+<testsuite name="ui/network.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="webkit" tests="10" failures="3" skipped="0" time="65.228" errors="0">
+<testcase name="Network failures › TC-NF-01 patient list request dropped → error toast, page stays usable" classname="ui/network.spec.ts" time="2.3">
+</testcase>
+<testcase name="Network failures › TC-NF-02 create patient → HTTP 503 → error toast, modal kept, nothing persisted" classname="ui/network.spec.ts" time="5.655">
+</testcase>
+<testcase name="Network failures › TC-NF-03 browser goes offline during submit → error, then succeeds after reconnect" classname="ui/network.spec.ts" time="5.31">
+</testcase>
+<testcase name="Network failures › TC-NF-04 server unreachable at login → connection error message" classname="ui/network.spec.ts" time="4.983">
+</testcase>
+<testcase name="Network failures › TC-NF-05 edit patient → HTTP 500 → error toast, record unchanged in patientdb" classname="ui/network.spec.ts" time="4.607">
+</testcase>
+<testcase name="Network failures › TC-NF-06 slow network (3 s latency) → spinner first, then data" classname="ui/network.spec.ts" time="6.016">
+</testcase>
+<testcase name="Network failures › TC-NF-07 register → server unreachable → connection error, user stays on the form" classname="ui/network.spec.ts" time="5.531">
+</testcase>
+<testcase name="Network failures › TC-NF-08 patient list → HTTP 500 must show an error, not &quot;No patients registered yet&quot;" classname="ui/network.spec.ts" time="7.383">
+<failure message="network.spec.ts:101:7 TC-NF-08 patient list → HTTP 500 must show an error, not &quot;No patients registered yet&quot;" type="FAILURE">
+<![CDATA[  [webkit] › ui/network.spec.ts:101:7 › Network failures › TC-NF-08 patient list → HTTP 500 must show an error, not "No patients registered yet" 
+
+    Error: Timed out 5000ms waiting for expect(locator).toBeVisible()
+
+    Locator: locator('.toast.error')
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 5000ms
+      - waiting for locator('.toast.error')
+
+
+      103 |       r.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"db down"}' }));
+      104 |     await page.goto('/patients');
+    > 105 |     await expect(toast(page, 'error')).toBeVisible({ timeout: 5000 });
+          |                                        ^
+      106 |     await expect(page.getByText('No patients registered yet')).toHaveCount(0);
+      107 |   });
+      108 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/network.spec.ts:105:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-5f167-No-patients-registered-yet--webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-5f167-No-patients-registered-yet--webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/network-Network-failures-T-5f167-No-patients-registered-yet--webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/network-Network-failures-T-5f167-No-patients-registered-yet--webkit/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/network-Network-failures-T-5f167-No-patients-registered-yet--webkit/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Network failures › TC-NF-09 dashboard with failing patient API must signal the failure (not show 0)" classname="ui/network.spec.ts" time="9.792">
+<failure message="network.spec.ts:109:7 TC-NF-09 dashboard with failing patient API must signal the failure (not show 0)" type="FAILURE">
+<![CDATA[  [webkit] › ui/network.spec.ts:109:7 › Network failures › TC-NF-09 dashboard with failing patient API must signal the failure (not show 0) 
+
+    Error: Timed out 5000ms waiting for expect(locator).toBeVisible()
+
+    Locator: locator('main .toast.error, main .error-alert, main [role="alert"]')
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 5000ms
+      - waiting for locator('main .toast.error, main .error-alert, main [role="alert"]')
+
+
+      114 |     // Expected: some error indication instead of silently reporting 0 patients.
+      115 |     // (Next.js injects a hidden <next-route-announcer role="alert">, so match app-level error UI only.)
+    > 116 |     await expect(page.locator('main .toast.error, main .error-alert, main [role="alert"]')).toBeVisible({ timeout: 5000 });
+          |                                                                                             ^
+      117 |   });
+      118 |
+      119 |   test.describe('as ADMIN', () => {
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/network.spec.ts:116:93
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-4ec80-nal-the-failure-not-show-0--webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/network-Network-failures-T-4ec80-nal-the-failure-not-show-0--webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/network-Network-failures-T-4ec80-nal-the-failure-not-show-0--webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/network-Network-failures-T-4ec80-nal-the-failure-not-show-0--webkit/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/network-Network-failures-T-4ec80-nal-the-failure-not-show-0--webkit/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Network failures › as ADMIN › TC-NF-10 delete patient → HTTP 500 → user must see an error, record kept" classname="ui/network.spec.ts" time="13.651">
+<failure message="network.spec.ts:122:9 TC-NF-10 delete patient → HTTP 500 → user must see an error, record kept" type="FAILURE">
+<![CDATA[  [webkit] › ui/network.spec.ts:122:9 › Network failures › as ADMIN › TC-NF-10 delete patient → HTTP 500 → user must see an error, record kept 
+
+    Error: Timed out 10000ms waiting for expect(locator).toBeVisible()
+
+    Locator: locator('.toast.error')
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 10000ms
+      - waiting for locator('.toast.error')
+
+
+      127 |       await page.getByRole('button', { name: `Delete ${p.name}` }).click();
+      128 |       expect(await patientById(p.id)).toBeTruthy();
+    > 129 |       await expect(toast(page, 'error')).toBeVisible();
+          |                                          ^
+      130 |       await expect(toast(page, 'success')).toHaveCount(0);
+      131 |     });
+      132 |   });
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/network.spec.ts:129:42
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/network-Network-failures-a-029db-st-see-an-error-record-kept-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/network-Network-failures-a-029db-st-see-an-error-record-kept-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/network-Network-failures-a-029db-st-see-an-error-record-kept-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/network-Network-failures-a-029db-st-see-an-error-record-kept-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/network-Network-failures-a-029db-st-see-an-error-record-kept-webkit/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="ui/session.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="webkit" tests="10" failures="1" skipped="0" time="30.031" errors="0">
+<testcase name="Session-data manipulation › TC-SD-01 corrupted token signature → API 401 → user sent to login, session cleared" classname="ui/session.spec.ts" time="1.157">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-02 privilege escalation: role claim edited to ADMIN without re-signing is rejected" classname="ui/session.spec.ts" time="0.997">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-03 expired token is detected client-side; no protected API call is made" classname="ui/session.spec.ts" time="2.568">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-04 token signed with a different secret is rejected" classname="ui/session.spec.ts" time="1.022">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-05 unsigned alg:&quot;none&quot; token is rejected" classname="ui/session.spec.ts" time="1.15">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-06 garbage token value sends the user to login" classname="ui/session.spec.ts" time="1.204">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-07 token removed mid-session → next protected navigation redirects to login" classname="ui/session.spec.ts" time="1.861">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-08 valid session survives a reload and is shared with a new tab" classname="ui/session.spec.ts" time="3.45">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-09 sessions are isolated: a fresh browser context is not logged in" classname="ui/session.spec.ts" time="1.765">
+</testcase>
+<testcase name="Session-data manipulation › TC-SD-10 tampered mc_user role reveals Delete to a STAFF user, but the server refuses and the UI must report it" classname="ui/session.spec.ts" time="14.857">
+<failure message="session.spec.ts:95:7 TC-SD-10 tampered mc_user role reveals Delete to a STAFF user, but the server refuses and the UI must report it" type="FAILURE">
+<![CDATA[  [webkit] › ui/session.spec.ts:95:7 › Session-data manipulation › TC-SD-10 tampered mc_user role reveals Delete to a STAFF user, but the server refuses and the UI must report it 
+
+    Error: Timed out 10000ms waiting for expect(locator).toBeVisible()
+
+    Locator: locator('.toast.error')
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      - expect.toBeVisible with timeout 10000ms
+      - waiting for locator('.toast.error')
+
+
+      108 |     expect(await patientById(patient.id), 'patient must still exist').toBeTruthy();
+      109 |     // Expected: an error message; the user must not be told the delete succeeded.
+    > 110 |     await expect(toast(page, 'error')).toBeVisible();
+          |                                        ^
+      111 |     await expect(toast(page, 'success')).toHaveCount(0);
+      112 |   });
+      113 | });
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/ui/session.spec.ts:110:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/session-Session-data-manip-cf23c-s-and-the-UI-must-report-it-webkit/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/session-Session-data-manip-cf23c-s-and-the-UI-must-report-it-webkit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/session-Session-data-manip-cf23c-s-and-the-UI-must-report-it-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/session-Session-data-manip-cf23c-s-and-the-UI-must-report-it-webkit/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/session-Session-data-manip-cf23c-s-and-the-UI-must-report-it-webkit/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="ui/workflows.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="webkit" tests="5" failures="0" skipped="0" time="35.547" errors="0">
+<testcase name="Patient records CRUD (as STAFF) › TC-WF-01 add patient via UI → listed in table and stored in patientdb" classname="ui/workflows.spec.ts" time="10.244">
+</testcase>
+<testcase name="Patient records CRUD (as STAFF) › TC-WF-02 edit existing patient via UI → table and patientdb updated" classname="ui/workflows.spec.ts" time="9.392">
+</testcase>
+<testcase name="Patient records CRUD (as STAFF) › TC-WF-03 search filters the patient table" classname="ui/workflows.spec.ts" time="3.519">
+</testcase>
+<testcase name="Patient records CRUD (as STAFF) › TC-WF-04 dashboard total matches patientdb and lists a newly added patient" classname="ui/workflows.spec.ts" time="3.531">
+</testcase>
+<testcase name="Critical journey: register → add → edit → sign out → sign in › TC-WF-05 newly registered user manages a patient record across sessions" classname="ui/workflows.spec.ts" time="8.861">
+<properties>
+<property name="slow" value="">
+</property>
+</properties>
+</testcase>
+</testsuite>
+<testsuite name="api/authorization-api.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="api" tests="15" failures="0" skipped="0" time="1.066" errors="0">
+<testcase name="Authentication › TC-UA-API-01.1 GET /api/patients without token → 401" classname="api/authorization-api.spec.ts" time="0.014">
+</testcase>
+<testcase name="Authentication › TC-UA-API-01.2 POST /api/patients without token → 401" classname="api/authorization-api.spec.ts" time="0.011">
+</testcase>
+<testcase name="Authentication › TC-UA-API-01.3 GET /api/patients/1 without token → 401" classname="api/authorization-api.spec.ts" time="0.022">
+</testcase>
+<testcase name="Authentication › TC-UA-API-01.4 PUT /api/patients/1 without token → 401" classname="api/authorization-api.spec.ts" time="0.052">
+</testcase>
+<testcase name="Authentication › TC-UA-API-01.5 DELETE /api/patients/1 without token → 401" classname="api/authorization-api.spec.ts" time="0.021">
+</testcase>
+<testcase name="Authentication › TC-UA-API-01.6 GET /api/auth/me without token → 401" classname="api/authorization-api.spec.ts" time="0.01">
+</testcase>
+<testcase name="Authentication › TC-UA-API-02 malformed Authorization schemes are rejected" classname="api/authorization-api.spec.ts" time="0.083">
+</testcase>
+<testcase name="Authentication › TC-UA-API-03 expired token → 401 &quot;Session expired&quot;" classname="api/authorization-api.spec.ts" time="0.017">
+</testcase>
+<testcase name="Authentication › TC-UA-API-04 forged tokens (tampered payload, wrong key, alg none) → 401" classname="api/authorization-api.spec.ts" time="0.178">
+</testcase>
+<testcase name="Authentication › TC-UA-API-05 valid token → 200 and /me returns the caller" classname="api/authorization-api.spec.ts" time="0.008">
+</testcase>
+<testcase name="Role-based authorization › TC-UA-API-06 STAFF cannot DELETE a patient (403); record untouched" classname="api/authorization-api.spec.ts" time="0.046">
+</testcase>
+<testcase name="Role-based authorization › TC-UA-API-07 path-case trick (/API/Patients/…) does not bypass the ADMIN rule" classname="api/authorization-api.spec.ts" time="0.149">
+</testcase>
+<testcase name="Role-based authorization › TC-UA-API-08 spoofed X-User-Role: ADMIN header / role in body from a STAFF caller → still 403" classname="api/authorization-api.spec.ts" time="0.171">
+</testcase>
+<testcase name="Role-based authorization › TC-UA-API-09 ADMIN can DELETE a patient (positive control)" classname="api/authorization-api.spec.ts" time="0.139">
+</testcase>
+<testcase name="Role-based authorization › TC-UA-API-10 STAFF can create and update patients (positive control)" classname="api/authorization-api.spec.ts" time="0.145">
+</testcase>
+</testsuite>
+<testsuite name="api/bypass-api.spec.ts" timestamp="2026-11-29T11:50:59.349Z" hostname="api" tests="20" failures="12" skipped="0" time="1.271" errors="0">
+<testcase name="Authentication API input bypass › TC-BP-API-01 weak password sent directly to /register → 400 with field error" classname="api/bypass-api.spec.ts" time="0.136">
+</testcase>
+<testcase name="Authentication API input bypass › TC-BP-API-02 mass assignment: role &quot;ADMIN&quot; in register body is ignored → STAFF" classname="api/bypass-api.spec.ts" time="0.369">
+</testcase>
+<testcase name="Authentication API input bypass › TC-BP-API-03 type confusion: non-string fields → 400, not 500" classname="api/bypass-api.spec.ts" time="0.077">
+</testcase>
+<testcase name="Authentication API input bypass › TC-BP-API-04 NoSQL/SQL-style operator in login does not authenticate" classname="api/bypass-api.spec.ts" time="0.045">
+</testcase>
+<testcase name="Authentication API input bypass › TC-BP-API-05 password longer than 72 bytes (bcrypt limit) is rejected" classname="api/bypass-api.spec.ts" time="0.005">
+</testcase>
+<testcase name="Authentication API input bypass › TC-BP-API-06 malformed JSON to /api/auth/login → 400" classname="api/bypass-api.spec.ts" time="0.008">
+</testcase>
+<testcase name="Patient API input bypass (create) › TC-BP-API-07 patient with empty body → expected 400" classname="api/bypass-api.spec.ts" time="0.008">
+<failure message="bypass-api.spec.ts:59:7 TC-BP-API-07 patient with empty body → expected 400" type="FAILURE">
+<![CDATA[  [api] › api/bypass-api.spec.ts:59:7 › Patient API input bypass (create) › TC-BP-API-07 patient with empty body → expected 400 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      59 |   test('TC-BP-API-07 patient with empty body → expected 400', async () => {
+      60 |     const r = await api('/api/patients', { method: 'POST', token: admin.token, body: '{}' });
+    > 61 |     expect(r.status).toBe(400);
+         |                      ^
+      62 |   });
+      63 |
+      64 |   test('TC-BP-API-08 patient with invalid e-mail → expected 400', async () => {
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/api/bypass-api.spec.ts:61:22
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-api-Patient-API-inp-a0c9a-h-empty-body-→-expected-400-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-api-Patient-API-inp-a0c9a-h-empty-body-→-expected-400-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-api-Patient-API-inp-a0c9a-h-empty-body-→-expected-400-api/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Patient API input bypass (create) › TC-BP-API-08 patient with invalid e-mail → expected 400" classname="api/bypass-api.spec.ts" time="0.012">
+<failure message="bypass-api.spec.ts:64:7 TC-BP-API-08 patient with invalid e-mail → expected 400" type="FAILURE">
+<![CDATA[  [api] › api/bypass-api.spec.ts:64:7 › Patient API input bypass (create) › TC-BP-API-08 patient with invalid e-mail → expected 400 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      67 |       method: 'POST', token: admin.token, body: JSON.stringify({ name: 'Invalid Mail', email }),
+      68 |     });
+    > 69 |     expect(r.status).toBe(400);
+         |                      ^
+      70 |     expect(await findPatient(email)).toBeUndefined();
+      71 |   });
+      72 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/api/bypass-api.spec.ts:69:22
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-api-Patient-API-inp-0b8dd-valid-e-mail-→-expected-400-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-api-Patient-API-inp-0b8dd-valid-e-mail-→-expected-400-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-api-Patient-API-inp-0b8dd-valid-e-mail-→-expected-400-api/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Patient API input bypass (create) › TC-BP-API-09 over-long name (300 chars &gt; VARCHAR(255)) → expected 400, not 500" classname="api/bypass-api.spec.ts" time="0.041">
+<failure message="bypass-api.spec.ts:73:7 TC-BP-API-09 over-long name (300 chars &gt; VARCHAR(255)) → expected 400, not 500" type="FAILURE">
+<![CDATA[  [api] › api/bypass-api.spec.ts:73:7 › Patient API input bypass (create) › TC-BP-API-09 over-long name (300 chars > VARCHAR(255)) → expected 400, not 500 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      75 |       method: 'POST', token: admin.token, body: JSON.stringify({ name: 'N'.repeat(300), email: `bpa09.${uid()}@test.mediconnect` }),
+      76 |     });
+    > 77 |     expect(r.status).toBe(400);
+         |                      ^
+      78 |   });
+      79 |
+      80 |   test('TC-BP-API-10 malformed JSON to /api/patients → expected 400', async () => {
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/api/bypass-api.spec.ts:77:22
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-api-Patient-API-inp-95ba1--255-→-expected-400-not-500-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-api-Patient-API-inp-95ba1--255-→-expected-400-not-500-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-api-Patient-API-inp-95ba1--255-→-expected-400-not-500-api/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Patient API input bypass (create) › TC-BP-API-10 malformed JSON to /api/patients → expected 400" classname="api/bypass-api.spec.ts" time="0.01">
+<failure message="bypass-api.spec.ts:80:7 TC-BP-API-10 malformed JSON to /api/patients → expected 400" type="FAILURE">
+<![CDATA[  [api] › api/bypass-api.spec.ts:80:7 › Patient API input bypass (create) › TC-BP-API-10 malformed JSON to /api/patients → expected 400 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      80 |   test('TC-BP-API-10 malformed JSON to /api/patients → expected 400', async () => {
+      81 |     const r = await api('/api/patients', { method: 'POST', token: admin.token, body: '{"name": ' });
+    > 82 |     expect(r.status).toBe(400);
+         |                      ^
+      83 |   });
+      84 |
+      85 |   test('TC-BP-API-11 SQL injection text is stored literally; patients table intact', async () => {
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/api/bypass-api.spec.ts:82:22
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-api-Patient-API-inp-af147-api-patients-→-expected-400-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-api-Patient-API-inp-af147-api-patients-→-expected-400-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-api-Patient-API-inp-af147-api-patients-→-expected-400-api/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Patient API input bypass (create) › TC-BP-API-11 SQL injection text is stored literally; patients table intact" classname="api/bypass-api.spec.ts" time="0.063">
+</testcase>
+<testcase name="Patient API input bypass (create) › TC-BP-API-12 GET non-existent patient → expected 404 (not 500)" classname="api/bypass-api.spec.ts" time="0.154">
+<failure message="bypass-api.spec.ts:95:7 TC-BP-API-12 GET non-existent patient → expected 404 (not 500)" type="FAILURE">
+<![CDATA[  [api] › api/bypass-api.spec.ts:95:7 › Patient API input bypass (create) › TC-BP-API-12 GET non-existent patient → expected 404 (not 500) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 500
+
+       95 |   test('TC-BP-API-12 GET non-existent patient → expected 404 (not 500)', async () => {
+       96 |     const r = await api('/api/patients/999999999', { token: admin.token });
+    >  97 |     expect(r.status).toBe(404);
+          |                      ^
+       98 |   });
+       99 |
+      100 |   test('TC-BP-API-13 duplicate patient e-mail → expected 409 conflict', async () => {
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/api/bypass-api.spec.ts:97:22
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-api-Patient-API-inp-52cdb-ent-→-expected-404-not-500--api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-api-Patient-API-inp-52cdb-ent-→-expected-404-not-500--api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-api-Patient-API-inp-52cdb-ent-→-expected-404-not-500--api/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Patient API input bypass (create) › TC-BP-API-13 duplicate patient e-mail → expected 409 conflict" classname="api/bypass-api.spec.ts" time="0.019">
+<failure message="bypass-api.spec.ts:100:7 TC-BP-API-13 duplicate patient e-mail → expected 409 conflict" type="FAILURE">
+<![CDATA[  [api] › api/bypass-api.spec.ts:100:7 › Patient API input bypass (create) › TC-BP-API-13 duplicate patient e-mail → expected 409 conflict 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 200
+
+      103 |       method: 'POST', token: admin.token, body: JSON.stringify({ name: 'Dup', email: p.email }),
+      104 |     });
+    > 105 |     expect(r.status).toBe(409);
+          |                      ^
+      106 |   });
+      107 | });
+      108 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/api/bypass-api.spec.ts:105:22
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-api-Patient-API-inp-d36c7-ail-→-expected-409-conflict-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-api-Patient-API-inp-d36c7-ail-→-expected-409-conflict-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-api-Patient-API-inp-d36c7-ail-→-expected-409-conflict-api/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Patient API input bypass (read / update / delete) › TC-BP-API-14 PUT non-existent patient → expected 404 (not 500)" classname="api/bypass-api.spec.ts" time="0.126">
+<failure message="bypass-api.spec.ts:110:7 TC-BP-API-14 PUT non-existent patient → expected 404 (not 500)" type="FAILURE">
+<![CDATA[  [api] › api/bypass-api.spec.ts:110:7 › Patient API input bypass (read / update / delete) › TC-BP-API-14 PUT non-existent patient → expected 404 (not 500) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 500
+
+      110 |   test('TC-BP-API-14 PUT non-existent patient → expected 404 (not 500)', async () => {
+      111 |     const r = await api('/api/patients/999999999', { method: 'PUT', token: admin.token, body: JSON.stringify({ name: 'Ghost' }) });
+    > 112 |     expect(r.status).toBe(404);
+          |                      ^
+      113 |   });
+      114 |
+      115 |   test('TC-BP-API-15 DELETE non-existent patient → expected 404, not a success message', async () => {
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/api/bypass-api.spec.ts:112:22
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-api-Patient-API-inp-4bfaf-ent-→-expected-404-not-500--api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-api-Patient-API-inp-4bfaf-ent-→-expected-404-not-500--api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-api-Patient-API-inp-4bfaf-ent-→-expected-404-not-500--api/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Patient API input bypass (read / update / delete) › TC-BP-API-15 DELETE non-existent patient → expected 404, not a success message" classname="api/bypass-api.spec.ts" time="0.092">
+<failure message="bypass-api.spec.ts:115:7 TC-BP-API-15 DELETE non-existent patient → expected 404, not a success message" type="FAILURE">
+<![CDATA[  [api] › api/bypass-api.spec.ts:115:7 › Patient API input bypass (read / update / delete) › TC-BP-API-15 DELETE non-existent patient → expected 404, not a success message 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 200
+
+      115 |   test('TC-BP-API-15 DELETE non-existent patient → expected 404, not a success message', async () => {
+      116 |     const r = await api('/api/patients/999999999', { method: 'DELETE', token: admin.token });
+    > 117 |     expect(r.status).toBe(404);
+          |                      ^
+      118 |   });
+      119 |
+      120 |   test('TC-BP-API-16 PUT with an invalid e-mail → expected 400; stored e-mail unchanged', async () => {
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/api/bypass-api.spec.ts:117:22
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-api-Patient-API-inp-9d082-d-404-not-a-success-message-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-api-Patient-API-inp-9d082-d-404-not-a-success-message-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-api-Patient-API-inp-9d082-d-404-not-a-success-message-api/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Patient API input bypass (read / update / delete) › TC-BP-API-16 PUT with an invalid e-mail → expected 400; stored e-mail unchanged" classname="api/bypass-api.spec.ts" time="0.015">
+<failure message="bypass-api.spec.ts:120:7 TC-BP-API-16 PUT with an invalid e-mail → expected 400; stored e-mail unchanged" type="FAILURE">
+<![CDATA[  [api] › api/bypass-api.spec.ts:120:7 › Patient API input bypass (read / update / delete) › TC-BP-API-16 PUT with an invalid e-mail → expected 400; stored e-mail unchanged 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      121 |     const p = await createPatient(admin.token);
+      122 |     const r = await api(`/api/patients/${p.id}`, { method: 'PUT', token: admin.token, body: JSON.stringify({ email: 'no-at-sign' }) });
+    > 123 |     expect(r.status).toBe(400);
+          |                      ^
+      124 |     expect((await patientById(p.id))!.email).toBe(p.email);
+      125 |   });
+      126 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/api/bypass-api.spec.ts:123:22
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-api-Patient-API-inp-4d970-400-stored-e-mail-unchanged-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-api-Patient-API-inp-4d970-400-stored-e-mail-unchanged-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-api-Patient-API-inp-4d970-400-stored-e-mail-unchanged-api/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Patient API input bypass (read / update / delete) › TC-BP-API-17 PUT with a partial body leaves the other fields intact" classname="api/bypass-api.spec.ts" time="0.06">
+</testcase>
+<testcase name="Patient API input bypass (read / update / delete) › TC-BP-API-18 non-numeric id (/api/patients/abc) → expected 400 or 404 (not 500)" classname="api/bypass-api.spec.ts" time="0.009">
+<failure message="bypass-api.spec.ts:134:7 TC-BP-API-18 non-numeric id (/api/patients/abc) → expected 400 or 404 (not 500)" type="FAILURE">
+<![CDATA[  [api] › api/bypass-api.spec.ts:134:7 › Patient API input bypass (read / update / delete) › TC-BP-API-18 non-numeric id (/api/patients/abc) → expected 400 or 404 (not 500) 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 500
+    Received array: [400, 404]
+
+      134 |   test('TC-BP-API-18 non-numeric id (/api/patients/abc) → expected 400 or 404 (not 500)', async () => {
+      135 |     const r = await api('/api/patients/abc', { token: admin.token });
+    > 136 |     expect([400, 404]).toContain(r.status);
+          |                        ^
+      137 |   });
+      138 |
+      139 |   test('TC-BP-API-19 a failed write must not leak database internals in the response', async () => {
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/api/bypass-api.spec.ts:136:24
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-api-Patient-API-inp-e0451-xpected-400-or-404-not-500--api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-api-Patient-API-inp-e0451-xpected-400-or-404-not-500--api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-api-Patient-API-inp-e0451-xpected-400-or-404-not-500--api/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Patient API input bypass (read / update / delete) › TC-BP-API-19 a failed write must not leak database internals in the response" classname="api/bypass-api.spec.ts" time="0.013">
+<failure message="bypass-api.spec.ts:139:7 TC-BP-API-19 a failed write must not leak database internals in the response" type="FAILURE">
+<![CDATA[  [api] › api/bypass-api.spec.ts:139:7 › Patient API input bypass (read / update / delete) › TC-BP-API-19 a failed write must not leak database internals in the response 
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /Data too long|column|SequelizeDatabaseError|ER_/i
+    Received string:      "{\"error\":\"Data too long for column 'name' at row 1\"}"
+
+      141 |       method: 'POST', token: admin.token, body: JSON.stringify({ name: 'N'.repeat(300), email: `bpa19.${uid()}@test.mediconnect` }),
+      142 |     });
+    > 143 |     expect(await r.text()).not.toMatch(/Data too long|column|SequelizeDatabaseError|ER_/i);
+          |                                ^
+      144 |   });
+      145 |
+      146 |   test('TC-BP-API-20 oversized body (> 100 kB JSON limit) → expected 413, not 500', async () => {
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/api/bypass-api.spec.ts:143:32
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-api-Patient-API-inp-cb0c6-e-internals-in-the-response-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-api-Patient-API-inp-cb0c6-e-internals-in-the-response-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-api-Patient-API-inp-cb0c6-e-internals-in-the-response-api/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Patient API input bypass (read / update / delete) › TC-BP-API-20 oversized body (&gt; 100 kB JSON limit) → expected 413, not 500" classname="api/bypass-api.spec.ts" time="0.009">
+<failure message="bypass-api.spec.ts:146:7 TC-BP-API-20 oversized body (&gt; 100 kB JSON limit) → expected 413, not 500" type="FAILURE">
+<![CDATA[  [api] › api/bypass-api.spec.ts:146:7 › Patient API input bypass (read / update / delete) › TC-BP-API-20 oversized body (> 100 kB JSON limit) → expected 413, not 500 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 413
+    Received: 500
+
+      148 |       method: 'POST', token: admin.token, body: JSON.stringify({ name: 'Big', address: 'x'.repeat(200_000) }),
+      149 |     });
+    > 150 |     expect(r.status).toBe(413);
+          |                      ^
+      151 |   });
+      152 | });
+      153 |
+        at /Users/pankajdeopa/Documents/GitHub/software-testing-major/mediconnect-patient-testing/e2e-tests/tests/api/bypass-api.spec.ts:150:22
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/bypass-api-Patient-API-inp-ec825-imit-→-expected-413-not-500-api/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/bypass-api-Patient-API-inp-ec825-imit-→-expected-413-not-500-api/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/bypass-api-Patient-API-inp-ec825-imit-→-expected-413-not-500-api/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

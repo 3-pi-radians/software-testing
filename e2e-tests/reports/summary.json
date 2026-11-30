@@ -1,0 +1,1947 @@
+{
+  "generatedAt": "2026-11-29T11:53:44.977Z",
+  "totals": {
+    "passed": 176,
+    "failed": 33
+  },
+  "durationMs": 165397.986,
+  "byProject": {
+    "chromium": {
+      "passed": 51,
+      "failed": 7
+    },
+    "firefox": {
+      "passed": 51,
+      "failed": 7
+    },
+    "webkit": {
+      "passed": 51,
+      "failed": 7
+    },
+    "api": {
+      "passed": 23,
+      "failed": 12
+    }
+  },
+  "byFile": {
+    "ui/access-control.spec.ts": {
+      "passed": 15,
+      "failed": 0
+    },
+    "ui/auth.spec.ts": {
+      "passed": 21,
+      "failed": 0
+    },
+    "ui/bypass-ui.spec.ts": {
+      "passed": 6,
+      "failed": 9
+    },
+    "ui/form-validation.spec.ts": {
+      "passed": 48,
+      "failed": 0
+    },
+    "ui/network.spec.ts": {
+      "passed": 21,
+      "failed": 9
+    },
+    "ui/session.spec.ts": {
+      "passed": 27,
+      "failed": 3
+    },
+    "ui/workflows.spec.ts": {
+      "passed": 15,
+      "failed": 0
+    },
+    "api/authorization-api.spec.ts": {
+      "passed": 15,
+      "failed": 0
+    },
+    "api/bypass-api.spec.ts": {
+      "passed": 8,
+      "failed": 12
+    }
+  },
+  "tests": [
+    {
+      "project": "chromium",
+      "file": "ui/access-control.spec.ts",
+      "title": "TC-UA-01.1 / redirects to /login without a session",
+      "id": "TC-UA-01.1",
+      "status": "passed",
+      "durationMs": 1057,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/access-control.spec.ts",
+      "title": "TC-UA-01.2 /patients redirects to /login without a session",
+      "id": "TC-UA-01.2",
+      "status": "passed",
+      "durationMs": 1580,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/access-control.spec.ts",
+      "title": "TC-UA-01.1 / redirects to /login without a session",
+      "id": "TC-UA-01.1",
+      "status": "passed",
+      "durationMs": 3229,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/access-control.spec.ts",
+      "title": "TC-UA-01.2 /patients redirects to /login without a session",
+      "id": "TC-UA-01.2",
+      "status": "passed",
+      "durationMs": 3152,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/access-control.spec.ts",
+      "title": "TC-UA-01.1 / redirects to /login without a session",
+      "id": "TC-UA-01.1",
+      "status": "passed",
+      "durationMs": 2333,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/access-control.spec.ts",
+      "title": "TC-UA-01.2 /patients redirects to /login without a session",
+      "id": "TC-UA-01.2",
+      "status": "passed",
+      "durationMs": 1322,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/access-control.spec.ts",
+      "title": "TC-UA-02 STAFF sees Edit but not Delete for patients",
+      "id": "TC-UA-02",
+      "status": "passed",
+      "durationMs": 1588,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/access-control.spec.ts",
+      "title": "TC-UA-03 STAFF DELETE issued from the page context (bypassing the hidden button) → 403",
+      "id": "TC-UA-03",
+      "status": "passed",
+      "durationMs": 1583,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/access-control.spec.ts",
+      "title": "TC-UA-02 STAFF sees Edit but not Delete for patients",
+      "id": "TC-UA-02",
+      "status": "passed",
+      "durationMs": 5561,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/access-control.spec.ts",
+      "title": "TC-UA-03 STAFF DELETE issued from the page context (bypassing the hidden button) → 403",
+      "id": "TC-UA-03",
+      "status": "passed",
+      "durationMs": 3371,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/access-control.spec.ts",
+      "title": "TC-UA-02 STAFF sees Edit but not Delete for patients",
+      "id": "TC-UA-02",
+      "status": "passed",
+      "durationMs": 2238,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/access-control.spec.ts",
+      "title": "TC-UA-03 STAFF DELETE issued from the page context (bypassing the hidden button) → 403",
+      "id": "TC-UA-03",
+      "status": "passed",
+      "durationMs": 2256,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/access-control.spec.ts",
+      "title": "TC-UA-04 ADMIN can delete a patient; row removed from patientdb",
+      "id": "TC-UA-04",
+      "status": "passed",
+      "durationMs": 5026,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/access-control.spec.ts",
+      "title": "TC-UA-04 ADMIN can delete a patient; row removed from patientdb",
+      "id": "TC-UA-04",
+      "status": "passed",
+      "durationMs": 3769,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/access-control.spec.ts",
+      "title": "TC-UA-04 ADMIN can delete a patient; row removed from patientdb",
+      "id": "TC-UA-04",
+      "status": "passed",
+      "durationMs": 3538,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-01 new user registers via UI, is signed in, and is persisted with a bcrypt hash",
+      "id": "TC-AUTH-01",
+      "status": "passed",
+      "durationMs": 2295,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-02 registered user logs in with valid credentials",
+      "id": "TC-AUTH-02",
+      "status": "passed",
+      "durationMs": 1444,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-03 logout clears the session and protected pages redirect to login",
+      "id": "TC-AUTH-03",
+      "status": "passed",
+      "durationMs": 2239,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-04 wrong password is rejected with a generic error",
+      "id": "TC-AUTH-04",
+      "status": "passed",
+      "durationMs": 1120,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-05 unknown email gets the same generic error (no account enumeration)",
+      "id": "TC-AUTH-05",
+      "status": "passed",
+      "durationMs": 1155,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-06 duplicate e-mail registration is refused and no second row is written",
+      "id": "TC-AUTH-06",
+      "status": "passed",
+      "durationMs": 1203,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-07 login e-mail is case-insensitive",
+      "id": "TC-AUTH-07",
+      "status": "passed",
+      "durationMs": 2068,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-01 new user registers via UI, is signed in, and is persisted with a bcrypt hash",
+      "id": "TC-AUTH-01",
+      "status": "passed",
+      "durationMs": 5079,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-02 registered user logs in with valid credentials",
+      "id": "TC-AUTH-02",
+      "status": "passed",
+      "durationMs": 2355,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-03 logout clears the session and protected pages redirect to login",
+      "id": "TC-AUTH-03",
+      "status": "passed",
+      "durationMs": 3116,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-04 wrong password is rejected with a generic error",
+      "id": "TC-AUTH-04",
+      "status": "passed",
+      "durationMs": 1841,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-05 unknown email gets the same generic error (no account enumeration)",
+      "id": "TC-AUTH-05",
+      "status": "passed",
+      "durationMs": 1872,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-06 duplicate e-mail registration is refused and no second row is written",
+      "id": "TC-AUTH-06",
+      "status": "passed",
+      "durationMs": 1970,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-07 login e-mail is case-insensitive",
+      "id": "TC-AUTH-07",
+      "status": "passed",
+      "durationMs": 2338,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-01 new user registers via UI, is signed in, and is persisted with a bcrypt hash",
+      "id": "TC-AUTH-01",
+      "status": "passed",
+      "durationMs": 1916,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-02 registered user logs in with valid credentials",
+      "id": "TC-AUTH-02",
+      "status": "passed",
+      "durationMs": 2705,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-03 logout clears the session and protected pages redirect to login",
+      "id": "TC-AUTH-03",
+      "status": "passed",
+      "durationMs": 2145,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-04 wrong password is rejected with a generic error",
+      "id": "TC-AUTH-04",
+      "status": "passed",
+      "durationMs": 1783,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-05 unknown email gets the same generic error (no account enumeration)",
+      "id": "TC-AUTH-05",
+      "status": "passed",
+      "durationMs": 1137,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-06 duplicate e-mail registration is refused and no second row is written",
+      "id": "TC-AUTH-06",
+      "status": "passed",
+      "durationMs": 1439,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/auth.spec.ts",
+      "title": "TC-AUTH-07 login e-mail is case-insensitive",
+      "id": "TC-AUTH-07",
+      "status": "passed",
+      "durationMs": 1821,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/bypass-ui.spec.ts",
+      "title": "TC-BP-01 patient with EMPTY name and email (required removed) must be rejected by the server",
+      "id": "TC-BP-01",
+      "status": "failed",
+      "durationMs": 2392,
+      "error": "Error: server should answer 400 Bad Request  expect(received).toBe(expected) // Object.is equality "
+    },
+    {
+      "project": "chromium",
+      "file": "ui/bypass-ui.spec.ts",
+      "title": "TC-BP-02 patient with malformed e-mail (type=email removed) must be rejected",
+      "id": "TC-BP-02",
+      "status": "failed",
+      "durationMs": 2821,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 400 Received: 200"
+    },
+    {
+      "project": "chromium",
+      "file": "ui/bypass-ui.spec.ts",
+      "title": "TC-BP-03 editing a patient to an EMPTY name (required removed) must be rejected",
+      "id": "TC-BP-03",
+      "status": "failed",
+      "durationMs": 2012,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 400 Received: 200"
+    },
+    {
+      "project": "chromium",
+      "file": "ui/bypass-ui.spec.ts",
+      "title": "TC-BP-04 register request tampered in flight (weak password) is rejected by the server",
+      "id": "TC-BP-04",
+      "status": "passed",
+      "durationMs": 1887,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/bypass-ui.spec.ts",
+      "title": "TC-BP-05 HTML/script payload in a name is stored but rendered inert (no XSS)",
+      "id": "TC-BP-05",
+      "status": "passed",
+      "durationMs": 1216,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/bypass-ui.spec.ts",
+      "title": "TC-BP-01 patient with EMPTY name and email (required removed) must be rejected by the server",
+      "id": "TC-BP-01",
+      "status": "failed",
+      "durationMs": 4678,
+      "error": "Error: server should answer 400 Bad Request  expect(received).toBe(expected) // Object.is equality "
+    },
+    {
+      "project": "firefox",
+      "file": "ui/bypass-ui.spec.ts",
+      "title": "TC-BP-02 patient with malformed e-mail (type=email removed) must be rejected",
+      "id": "TC-BP-02",
+      "status": "failed",
+      "durationMs": 5784,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 400 Received: 200"
+    },
+    {
+      "project": "firefox",
+      "file": "ui/bypass-ui.spec.ts",
+      "title": "TC-BP-03 editing a patient to an EMPTY name (required removed) must be rejected",
+      "id": "TC-BP-03",
+      "status": "failed",
+      "durationMs": 5698,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 400 Received: 200"
+    },
+    {
+      "project": "firefox",
+      "file": "ui/bypass-ui.spec.ts",
+      "title": "TC-BP-04 register request tampered in flight (weak password) is rejected by the server",
+      "id": "TC-BP-04",
+      "status": "passed",
+      "durationMs": 3752,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/bypass-ui.spec.ts",
+      "title": "TC-BP-05 HTML/script payload in a name is stored but rendered inert (no XSS)",
+      "id": "TC-BP-05",
+      "status": "passed",
+      "durationMs": 3037,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/bypass-ui.spec.ts",
+      "title": "TC-BP-01 patient with EMPTY name and email (required removed) must be rejected by the server",
+      "id": "TC-BP-01",
+      "status": "failed",
+      "durationMs": 3909,
+      "error": "Error: server should answer 400 Bad Request  expect(received).toBe(expected) // Object.is equality "
+    },
+    {
+      "project": "webkit",
+      "file": "ui/bypass-ui.spec.ts",
+      "title": "TC-BP-02 patient with malformed e-mail (type=email removed) must be rejected",
+      "id": "TC-BP-02",
+      "status": "failed",
+      "durationMs": 4142,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 400 Received: 200"
+    },
+    {
+      "project": "webkit",
+      "file": "ui/bypass-ui.spec.ts",
+      "title": "TC-BP-03 editing a patient to an EMPTY name (required removed) must be rejected",
+      "id": "TC-BP-03",
+      "status": "failed",
+      "durationMs": 3805,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 400 Received: 200"
+    },
+    {
+      "project": "webkit",
+      "file": "ui/bypass-ui.spec.ts",
+      "title": "TC-BP-04 register request tampered in flight (weak password) is rejected by the server",
+      "id": "TC-BP-04",
+      "status": "passed",
+      "durationMs": 3027,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/bypass-ui.spec.ts",
+      "title": "TC-BP-05 HTML/script payload in a name is stored but rendered inert (no XSS)",
+      "id": "TC-BP-05",
+      "status": "passed",
+      "durationMs": 4908,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-01 empty submission shows an error per field and sends no request",
+      "id": "TC-FV-01",
+      "status": "passed",
+      "durationMs": 636,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.1 invalid e-mail \"plainaddress\" is rejected client-side",
+      "id": "TC-FV-02.1",
+      "status": "passed",
+      "durationMs": 497,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.2 invalid e-mail \"user@\" is rejected client-side",
+      "id": "TC-FV-02.2",
+      "status": "passed",
+      "durationMs": 1018,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.3 invalid e-mail \"@domain.com\" is rejected client-side",
+      "id": "TC-FV-02.3",
+      "status": "passed",
+      "durationMs": 573,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.4 invalid e-mail \"user@domain\" is rejected client-side",
+      "id": "TC-FV-02.4",
+      "status": "passed",
+      "durationMs": 880,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.5 invalid e-mail \"user@domain.c\" is rejected client-side",
+      "id": "TC-FV-02.5",
+      "status": "passed",
+      "durationMs": 956,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.6 invalid e-mail \"us er@domain.com\" is rejected client-side",
+      "id": "TC-FV-02.6",
+      "status": "passed",
+      "durationMs": 934,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-03 password length boundary: 7 chars rejected, 8 chars accepted",
+      "id": "TC-FV-03",
+      "status": "passed",
+      "durationMs": 1396,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-04 password without a digit is rejected",
+      "id": "TC-FV-04",
+      "status": "passed",
+      "durationMs": 524,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-05 mismatched confirmation is rejected",
+      "id": "TC-FV-05",
+      "status": "passed",
+      "durationMs": 605,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-06 single-character name (below boundary) is rejected",
+      "id": "TC-FV-06",
+      "status": "passed",
+      "durationMs": 1081,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-01 empty submission shows an error per field and sends no request",
+      "id": "TC-FV-01",
+      "status": "passed",
+      "durationMs": 1387,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.1 invalid e-mail \"plainaddress\" is rejected client-side",
+      "id": "TC-FV-02.1",
+      "status": "passed",
+      "durationMs": 956,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.2 invalid e-mail \"user@\" is rejected client-side",
+      "id": "TC-FV-02.2",
+      "status": "passed",
+      "durationMs": 3306,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.3 invalid e-mail \"@domain.com\" is rejected client-side",
+      "id": "TC-FV-02.3",
+      "status": "passed",
+      "durationMs": 3387,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.4 invalid e-mail \"user@domain\" is rejected client-side",
+      "id": "TC-FV-02.4",
+      "status": "passed",
+      "durationMs": 1219,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.5 invalid e-mail \"user@domain.c\" is rejected client-side",
+      "id": "TC-FV-02.5",
+      "status": "passed",
+      "durationMs": 1306,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.6 invalid e-mail \"us er@domain.com\" is rejected client-side",
+      "id": "TC-FV-02.6",
+      "status": "passed",
+      "durationMs": 1392,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-03 password length boundary: 7 chars rejected, 8 chars accepted",
+      "id": "TC-FV-03",
+      "status": "passed",
+      "durationMs": 2373,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-04 password without a digit is rejected",
+      "id": "TC-FV-04",
+      "status": "passed",
+      "durationMs": 1262,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-05 mismatched confirmation is rejected",
+      "id": "TC-FV-05",
+      "status": "passed",
+      "durationMs": 1554,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-06 single-character name (below boundary) is rejected",
+      "id": "TC-FV-06",
+      "status": "passed",
+      "durationMs": 1195,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-01 empty submission shows an error per field and sends no request",
+      "id": "TC-FV-01",
+      "status": "passed",
+      "durationMs": 3174,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.1 invalid e-mail \"plainaddress\" is rejected client-side",
+      "id": "TC-FV-02.1",
+      "status": "passed",
+      "durationMs": 857,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.2 invalid e-mail \"user@\" is rejected client-side",
+      "id": "TC-FV-02.2",
+      "status": "passed",
+      "durationMs": 3239,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.3 invalid e-mail \"@domain.com\" is rejected client-side",
+      "id": "TC-FV-02.3",
+      "status": "passed",
+      "durationMs": 981,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.4 invalid e-mail \"user@domain\" is rejected client-side",
+      "id": "TC-FV-02.4",
+      "status": "passed",
+      "durationMs": 2752,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.5 invalid e-mail \"user@domain.c\" is rejected client-side",
+      "id": "TC-FV-02.5",
+      "status": "passed",
+      "durationMs": 3217,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-02.6 invalid e-mail \"us er@domain.com\" is rejected client-side",
+      "id": "TC-FV-02.6",
+      "status": "passed",
+      "durationMs": 3281,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-03 password length boundary: 7 chars rejected, 8 chars accepted",
+      "id": "TC-FV-03",
+      "status": "passed",
+      "durationMs": 6542,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-04 password without a digit is rejected",
+      "id": "TC-FV-04",
+      "status": "passed",
+      "durationMs": 3117,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-05 mismatched confirmation is rejected",
+      "id": "TC-FV-05",
+      "status": "passed",
+      "durationMs": 3352,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-06 single-character name (below boundary) is rejected",
+      "id": "TC-FV-06",
+      "status": "passed",
+      "durationMs": 2781,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-07 empty login form is blocked by the browser (required fields)",
+      "id": "TC-FV-07",
+      "status": "passed",
+      "durationMs": 575,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-07 empty login form is blocked by the browser (required fields)",
+      "id": "TC-FV-07",
+      "status": "passed",
+      "durationMs": 1201,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-07 empty login form is blocked by the browser (required fields)",
+      "id": "TC-FV-07",
+      "status": "passed",
+      "durationMs": 2038,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-08 patient form: missing name is blocked and nothing is POSTed",
+      "id": "TC-FV-08",
+      "status": "passed",
+      "durationMs": 2969,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-09 patient form: malformed e-mail is blocked (type=email)",
+      "id": "TC-FV-09",
+      "status": "passed",
+      "durationMs": 2251,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-10 edit form: clearing the required name blocks the save (no PUT sent)",
+      "id": "TC-FV-10",
+      "status": "passed",
+      "durationMs": 2198,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-08 patient form: missing name is blocked and nothing is POSTed",
+      "id": "TC-FV-08",
+      "status": "passed",
+      "durationMs": 5863,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-09 patient form: malformed e-mail is blocked (type=email)",
+      "id": "TC-FV-09",
+      "status": "passed",
+      "durationMs": 5703,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-10 edit form: clearing the required name blocks the save (no PUT sent)",
+      "id": "TC-FV-10",
+      "status": "passed",
+      "durationMs": 5636,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-08 patient form: missing name is blocked and nothing is POSTed",
+      "id": "TC-FV-08",
+      "status": "passed",
+      "durationMs": 4820,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-09 patient form: malformed e-mail is blocked (type=email)",
+      "id": "TC-FV-09",
+      "status": "passed",
+      "durationMs": 4775,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-10 edit form: clearing the required name blocks the save (no PUT sent)",
+      "id": "TC-FV-10",
+      "status": "passed",
+      "durationMs": 4467,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-11 login with a malformed e-mail is blocked by the browser",
+      "id": "TC-FV-11",
+      "status": "passed",
+      "durationMs": 1687,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-11 login with a malformed e-mail is blocked by the browser",
+      "id": "TC-FV-11",
+      "status": "passed",
+      "durationMs": 1994,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/form-validation.spec.ts",
+      "title": "TC-FV-11 login with a malformed e-mail is blocked by the browser",
+      "id": "TC-FV-11",
+      "status": "passed",
+      "durationMs": 2514,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-10 delete patient → HTTP 500 → user must see an error, record kept",
+      "id": "TC-NF-10",
+      "status": "failed",
+      "durationMs": 14367,
+      "error": "Error: Timed out 10000ms waiting for expect(locator).toBeVisible()  Locator: locator('.toast.error') Expected: visible"
+    },
+    {
+      "project": "firefox",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-10 delete patient → HTTP 500 → user must see an error, record kept",
+      "id": "TC-NF-10",
+      "status": "failed",
+      "durationMs": 15208,
+      "error": "Error: Timed out 10000ms waiting for expect(locator).toBeVisible()  Locator: locator('.toast.error') Expected: visible"
+    },
+    {
+      "project": "webkit",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-10 delete patient → HTTP 500 → user must see an error, record kept",
+      "id": "TC-NF-10",
+      "status": "failed",
+      "durationMs": 13651,
+      "error": "Error: Timed out 10000ms waiting for expect(locator).toBeVisible()  Locator: locator('.toast.error') Expected: visible"
+    },
+    {
+      "project": "chromium",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-01 patient list request dropped → error toast, page stays usable",
+      "id": "TC-NF-01",
+      "status": "passed",
+      "durationMs": 682,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-02 create patient → HTTP 503 → error toast, modal kept, nothing persisted",
+      "id": "TC-NF-02",
+      "status": "passed",
+      "durationMs": 2215,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-03 browser goes offline during submit → error, then succeeds after reconnect",
+      "id": "TC-NF-03",
+      "status": "passed",
+      "durationMs": 2287,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-04 server unreachable at login → connection error message",
+      "id": "TC-NF-04",
+      "status": "passed",
+      "durationMs": 958,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-05 edit patient → HTTP 500 → error toast, record unchanged in patientdb",
+      "id": "TC-NF-05",
+      "status": "passed",
+      "durationMs": 2371,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-06 slow network (3 s latency) → spinner first, then data",
+      "id": "TC-NF-06",
+      "status": "passed",
+      "durationMs": 4578,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-07 register → server unreachable → connection error, user stays on the form",
+      "id": "TC-NF-07",
+      "status": "passed",
+      "durationMs": 938,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-08 patient list → HTTP 500 must show an error, not \"No patients registered yet\"",
+      "id": "TC-NF-08",
+      "status": "failed",
+      "durationMs": 5522,
+      "error": "Error: Timed out 5000ms waiting for expect(locator).toBeVisible()  Locator: locator('.toast.error') Expected: visible"
+    },
+    {
+      "project": "chromium",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-09 dashboard with failing patient API must signal the failure (not show 0)",
+      "id": "TC-NF-09",
+      "status": "failed",
+      "durationMs": 5609,
+      "error": "Error: Timed out 5000ms waiting for expect(locator).toBeVisible()  Locator: locator('main .toast.error, main .error-alert, main [role=\"alert\"]') Expected: visible"
+    },
+    {
+      "project": "firefox",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-01 patient list request dropped → error toast, page stays usable",
+      "id": "TC-NF-01",
+      "status": "passed",
+      "durationMs": 2226,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-02 create patient → HTTP 503 → error toast, modal kept, nothing persisted",
+      "id": "TC-NF-02",
+      "status": "passed",
+      "durationMs": 5072,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-03 browser goes offline during submit → error, then succeeds after reconnect",
+      "id": "TC-NF-03",
+      "status": "passed",
+      "durationMs": 4719,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-04 server unreachable at login → connection error message",
+      "id": "TC-NF-04",
+      "status": "passed",
+      "durationMs": 3833,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-05 edit patient → HTTP 500 → error toast, record unchanged in patientdb",
+      "id": "TC-NF-05",
+      "status": "passed",
+      "durationMs": 4324,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-06 slow network (3 s latency) → spinner first, then data",
+      "id": "TC-NF-06",
+      "status": "passed",
+      "durationMs": 4469,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-07 register → server unreachable → connection error, user stays on the form",
+      "id": "TC-NF-07",
+      "status": "passed",
+      "durationMs": 4024,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-08 patient list → HTTP 500 must show an error, not \"No patients registered yet\"",
+      "id": "TC-NF-08",
+      "status": "failed",
+      "durationMs": 6783,
+      "error": "Error: Timed out 5000ms waiting for expect(locator).toBeVisible()  Locator: locator('.toast.error') Expected: visible"
+    },
+    {
+      "project": "firefox",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-09 dashboard with failing patient API must signal the failure (not show 0)",
+      "id": "TC-NF-09",
+      "status": "failed",
+      "durationMs": 9124,
+      "error": "Error: Timed out 5000ms waiting for expect(locator).toBeVisible()  Locator: locator('main .toast.error, main .error-alert, main [role=\"alert\"]') Expected: visible"
+    },
+    {
+      "project": "webkit",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-01 patient list request dropped → error toast, page stays usable",
+      "id": "TC-NF-01",
+      "status": "passed",
+      "durationMs": 2300,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-02 create patient → HTTP 503 → error toast, modal kept, nothing persisted",
+      "id": "TC-NF-02",
+      "status": "passed",
+      "durationMs": 5655,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-03 browser goes offline during submit → error, then succeeds after reconnect",
+      "id": "TC-NF-03",
+      "status": "passed",
+      "durationMs": 5310,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-04 server unreachable at login → connection error message",
+      "id": "TC-NF-04",
+      "status": "passed",
+      "durationMs": 4983,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-05 edit patient → HTTP 500 → error toast, record unchanged in patientdb",
+      "id": "TC-NF-05",
+      "status": "passed",
+      "durationMs": 4607,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-06 slow network (3 s latency) → spinner first, then data",
+      "id": "TC-NF-06",
+      "status": "passed",
+      "durationMs": 6016,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-07 register → server unreachable → connection error, user stays on the form",
+      "id": "TC-NF-07",
+      "status": "passed",
+      "durationMs": 5531,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-08 patient list → HTTP 500 must show an error, not \"No patients registered yet\"",
+      "id": "TC-NF-08",
+      "status": "failed",
+      "durationMs": 7383,
+      "error": "Error: Timed out 5000ms waiting for expect(locator).toBeVisible()  Locator: locator('.toast.error') Expected: visible"
+    },
+    {
+      "project": "webkit",
+      "file": "ui/network.spec.ts",
+      "title": "TC-NF-09 dashboard with failing patient API must signal the failure (not show 0)",
+      "id": "TC-NF-09",
+      "status": "failed",
+      "durationMs": 9792,
+      "error": "Error: Timed out 5000ms waiting for expect(locator).toBeVisible()  Locator: locator('main .toast.error, main .error-alert, main [role=\"alert\"]') Expected: visible"
+    },
+    {
+      "project": "chromium",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-01 corrupted token signature → API 401 → user sent to login, session cleared",
+      "id": "TC-SD-01",
+      "status": "passed",
+      "durationMs": 737,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-02 privilege escalation: role claim edited to ADMIN without re-signing is rejected",
+      "id": "TC-SD-02",
+      "status": "passed",
+      "durationMs": 376,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-03 expired token is detected client-side; no protected API call is made",
+      "id": "TC-SD-03",
+      "status": "passed",
+      "durationMs": 392,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-04 token signed with a different secret is rejected",
+      "id": "TC-SD-04",
+      "status": "passed",
+      "durationMs": 448,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-05 unsigned alg:\"none\" token is rejected",
+      "id": "TC-SD-05",
+      "status": "passed",
+      "durationMs": 416,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-06 garbage token value sends the user to login",
+      "id": "TC-SD-06",
+      "status": "passed",
+      "durationMs": 486,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-07 token removed mid-session → next protected navigation redirects to login",
+      "id": "TC-SD-07",
+      "status": "passed",
+      "durationMs": 1040,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-08 valid session survives a reload and is shared with a new tab",
+      "id": "TC-SD-08",
+      "status": "passed",
+      "durationMs": 1090,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-09 sessions are isolated: a fresh browser context is not logged in",
+      "id": "TC-SD-09",
+      "status": "passed",
+      "durationMs": 520,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-10 tampered mc_user role reveals Delete to a STAFF user, but the server refuses and the UI must report it",
+      "id": "TC-SD-10",
+      "status": "failed",
+      "durationMs": 13625,
+      "error": "Error: Timed out 10000ms waiting for expect(locator).toBeVisible()  Locator: locator('.toast.error') Expected: visible"
+    },
+    {
+      "project": "firefox",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-01 corrupted token signature → API 401 → user sent to login, session cleared",
+      "id": "TC-SD-01",
+      "status": "passed",
+      "durationMs": 769,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-02 privilege escalation: role claim edited to ADMIN without re-signing is rejected",
+      "id": "TC-SD-02",
+      "status": "passed",
+      "durationMs": 657,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-03 expired token is detected client-side; no protected API call is made",
+      "id": "TC-SD-03",
+      "status": "passed",
+      "durationMs": 659,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-04 token signed with a different secret is rejected",
+      "id": "TC-SD-04",
+      "status": "passed",
+      "durationMs": 659,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-05 unsigned alg:\"none\" token is rejected",
+      "id": "TC-SD-05",
+      "status": "passed",
+      "durationMs": 749,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-06 garbage token value sends the user to login",
+      "id": "TC-SD-06",
+      "status": "passed",
+      "durationMs": 992,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-07 token removed mid-session → next protected navigation redirects to login",
+      "id": "TC-SD-07",
+      "status": "passed",
+      "durationMs": 2049,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-08 valid session survives a reload and is shared with a new tab",
+      "id": "TC-SD-08",
+      "status": "passed",
+      "durationMs": 3294,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-09 sessions are isolated: a fresh browser context is not logged in",
+      "id": "TC-SD-09",
+      "status": "passed",
+      "durationMs": 2415,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-10 tampered mc_user role reveals Delete to a STAFF user, but the server refuses and the UI must report it",
+      "id": "TC-SD-10",
+      "status": "failed",
+      "durationMs": 14072,
+      "error": "Error: Timed out 10000ms waiting for expect(locator).toBeVisible()  Locator: locator('.toast.error') Expected: visible"
+    },
+    {
+      "project": "webkit",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-01 corrupted token signature → API 401 → user sent to login, session cleared",
+      "id": "TC-SD-01",
+      "status": "passed",
+      "durationMs": 1157,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-02 privilege escalation: role claim edited to ADMIN without re-signing is rejected",
+      "id": "TC-SD-02",
+      "status": "passed",
+      "durationMs": 997,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-03 expired token is detected client-side; no protected API call is made",
+      "id": "TC-SD-03",
+      "status": "passed",
+      "durationMs": 2568,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-04 token signed with a different secret is rejected",
+      "id": "TC-SD-04",
+      "status": "passed",
+      "durationMs": 1022,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-05 unsigned alg:\"none\" token is rejected",
+      "id": "TC-SD-05",
+      "status": "passed",
+      "durationMs": 1150,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-06 garbage token value sends the user to login",
+      "id": "TC-SD-06",
+      "status": "passed",
+      "durationMs": 1204,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-07 token removed mid-session → next protected navigation redirects to login",
+      "id": "TC-SD-07",
+      "status": "passed",
+      "durationMs": 1861,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-08 valid session survives a reload and is shared with a new tab",
+      "id": "TC-SD-08",
+      "status": "passed",
+      "durationMs": 3450,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-09 sessions are isolated: a fresh browser context is not logged in",
+      "id": "TC-SD-09",
+      "status": "passed",
+      "durationMs": 1765,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/session.spec.ts",
+      "title": "TC-SD-10 tampered mc_user role reveals Delete to a STAFF user, but the server refuses and the UI must report it",
+      "id": "TC-SD-10",
+      "status": "failed",
+      "durationMs": 14857,
+      "error": "Error: Timed out 10000ms waiting for expect(locator).toBeVisible()  Locator: locator('.toast.error') Expected: visible"
+    },
+    {
+      "project": "chromium",
+      "file": "ui/workflows.spec.ts",
+      "title": "TC-WF-01 add patient via UI → listed in table and stored in patientdb",
+      "id": "TC-WF-01",
+      "status": "passed",
+      "durationMs": 1720,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/workflows.spec.ts",
+      "title": "TC-WF-02 edit existing patient via UI → table and patientdb updated",
+      "id": "TC-WF-02",
+      "status": "passed",
+      "durationMs": 1667,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/workflows.spec.ts",
+      "title": "TC-WF-03 search filters the patient table",
+      "id": "TC-WF-03",
+      "status": "passed",
+      "durationMs": 684,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/workflows.spec.ts",
+      "title": "TC-WF-04 dashboard total matches patientdb and lists a newly added patient",
+      "id": "TC-WF-04",
+      "status": "passed",
+      "durationMs": 876,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/workflows.spec.ts",
+      "title": "TC-WF-01 add patient via UI → listed in table and stored in patientdb",
+      "id": "TC-WF-01",
+      "status": "passed",
+      "durationMs": 6463,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/workflows.spec.ts",
+      "title": "TC-WF-02 edit existing patient via UI → table and patientdb updated",
+      "id": "TC-WF-02",
+      "status": "passed",
+      "durationMs": 5399,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/workflows.spec.ts",
+      "title": "TC-WF-03 search filters the patient table",
+      "id": "TC-WF-03",
+      "status": "passed",
+      "durationMs": 2134,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/workflows.spec.ts",
+      "title": "TC-WF-04 dashboard total matches patientdb and lists a newly added patient",
+      "id": "TC-WF-04",
+      "status": "passed",
+      "durationMs": 2459,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/workflows.spec.ts",
+      "title": "TC-WF-01 add patient via UI → listed in table and stored in patientdb",
+      "id": "TC-WF-01",
+      "status": "passed",
+      "durationMs": 10244,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/workflows.spec.ts",
+      "title": "TC-WF-02 edit existing patient via UI → table and patientdb updated",
+      "id": "TC-WF-02",
+      "status": "passed",
+      "durationMs": 9392,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/workflows.spec.ts",
+      "title": "TC-WF-03 search filters the patient table",
+      "id": "TC-WF-03",
+      "status": "passed",
+      "durationMs": 3519,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/workflows.spec.ts",
+      "title": "TC-WF-04 dashboard total matches patientdb and lists a newly added patient",
+      "id": "TC-WF-04",
+      "status": "passed",
+      "durationMs": 3531,
+      "error": ""
+    },
+    {
+      "project": "chromium",
+      "file": "ui/workflows.spec.ts",
+      "title": "TC-WF-05 newly registered user manages a patient record across sessions",
+      "id": "TC-WF-05",
+      "status": "passed",
+      "durationMs": 4022,
+      "error": ""
+    },
+    {
+      "project": "firefox",
+      "file": "ui/workflows.spec.ts",
+      "title": "TC-WF-05 newly registered user manages a patient record across sessions",
+      "id": "TC-WF-05",
+      "status": "passed",
+      "durationMs": 9906,
+      "error": ""
+    },
+    {
+      "project": "webkit",
+      "file": "ui/workflows.spec.ts",
+      "title": "TC-WF-05 newly registered user manages a patient record across sessions",
+      "id": "TC-WF-05",
+      "status": "passed",
+      "durationMs": 8861,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/authorization-api.spec.ts",
+      "title": "TC-UA-API-01.1 GET /api/patients without token → 401",
+      "id": "TC-UA-API-01.1",
+      "status": "passed",
+      "durationMs": 14,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/authorization-api.spec.ts",
+      "title": "TC-UA-API-01.2 POST /api/patients without token → 401",
+      "id": "TC-UA-API-01.2",
+      "status": "passed",
+      "durationMs": 11,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/authorization-api.spec.ts",
+      "title": "TC-UA-API-01.3 GET /api/patients/1 without token → 401",
+      "id": "TC-UA-API-01.3",
+      "status": "passed",
+      "durationMs": 22,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/authorization-api.spec.ts",
+      "title": "TC-UA-API-01.4 PUT /api/patients/1 without token → 401",
+      "id": "TC-UA-API-01.4",
+      "status": "passed",
+      "durationMs": 52,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/authorization-api.spec.ts",
+      "title": "TC-UA-API-01.5 DELETE /api/patients/1 without token → 401",
+      "id": "TC-UA-API-01.5",
+      "status": "passed",
+      "durationMs": 21,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/authorization-api.spec.ts",
+      "title": "TC-UA-API-01.6 GET /api/auth/me without token → 401",
+      "id": "TC-UA-API-01.6",
+      "status": "passed",
+      "durationMs": 10,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/authorization-api.spec.ts",
+      "title": "TC-UA-API-02 malformed Authorization schemes are rejected",
+      "id": "TC-UA-API-02",
+      "status": "passed",
+      "durationMs": 83,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/authorization-api.spec.ts",
+      "title": "TC-UA-API-03 expired token → 401 \"Session expired\"",
+      "id": "TC-UA-API-03",
+      "status": "passed",
+      "durationMs": 17,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/authorization-api.spec.ts",
+      "title": "TC-UA-API-04 forged tokens (tampered payload, wrong key, alg none) → 401",
+      "id": "TC-UA-API-04",
+      "status": "passed",
+      "durationMs": 178,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/authorization-api.spec.ts",
+      "title": "TC-UA-API-05 valid token → 200 and /me returns the caller",
+      "id": "TC-UA-API-05",
+      "status": "passed",
+      "durationMs": 8,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/authorization-api.spec.ts",
+      "title": "TC-UA-API-06 STAFF cannot DELETE a patient (403); record untouched",
+      "id": "TC-UA-API-06",
+      "status": "passed",
+      "durationMs": 46,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/authorization-api.spec.ts",
+      "title": "TC-UA-API-07 path-case trick (/API/Patients/…) does not bypass the ADMIN rule",
+      "id": "TC-UA-API-07",
+      "status": "passed",
+      "durationMs": 149,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/authorization-api.spec.ts",
+      "title": "TC-UA-API-08 spoofed X-User-Role: ADMIN header / role in body from a STAFF caller → still 403",
+      "id": "TC-UA-API-08",
+      "status": "passed",
+      "durationMs": 171,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/authorization-api.spec.ts",
+      "title": "TC-UA-API-09 ADMIN can DELETE a patient (positive control)",
+      "id": "TC-UA-API-09",
+      "status": "passed",
+      "durationMs": 139,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/authorization-api.spec.ts",
+      "title": "TC-UA-API-10 STAFF can create and update patients (positive control)",
+      "id": "TC-UA-API-10",
+      "status": "passed",
+      "durationMs": 145,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-01 weak password sent directly to /register → 400 with field error",
+      "id": "TC-BP-API-01",
+      "status": "passed",
+      "durationMs": 136,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-02 mass assignment: role \"ADMIN\" in register body is ignored → STAFF",
+      "id": "TC-BP-API-02",
+      "status": "passed",
+      "durationMs": 369,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-03 type confusion: non-string fields → 400, not 500",
+      "id": "TC-BP-API-03",
+      "status": "passed",
+      "durationMs": 77,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-04 NoSQL/SQL-style operator in login does not authenticate",
+      "id": "TC-BP-API-04",
+      "status": "passed",
+      "durationMs": 45,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-05 password longer than 72 bytes (bcrypt limit) is rejected",
+      "id": "TC-BP-API-05",
+      "status": "passed",
+      "durationMs": 5,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-06 malformed JSON to /api/auth/login → 400",
+      "id": "TC-BP-API-06",
+      "status": "passed",
+      "durationMs": 8,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-07 patient with empty body → expected 400",
+      "id": "TC-BP-API-07",
+      "status": "failed",
+      "durationMs": 8,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 400 Received: 200"
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-08 patient with invalid e-mail → expected 400",
+      "id": "TC-BP-API-08",
+      "status": "failed",
+      "durationMs": 12,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 400 Received: 200"
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-09 over-long name (300 chars > VARCHAR(255)) → expected 400, not 500",
+      "id": "TC-BP-API-09",
+      "status": "failed",
+      "durationMs": 41,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 400 Received: 500"
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-10 malformed JSON to /api/patients → expected 400",
+      "id": "TC-BP-API-10",
+      "status": "failed",
+      "durationMs": 10,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 400 Received: 500"
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-11 SQL injection text is stored literally; patients table intact",
+      "id": "TC-BP-API-11",
+      "status": "passed",
+      "durationMs": 63,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-12 GET non-existent patient → expected 404 (not 500)",
+      "id": "TC-BP-API-12",
+      "status": "failed",
+      "durationMs": 154,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 404 Received: 500"
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-13 duplicate patient e-mail → expected 409 conflict",
+      "id": "TC-BP-API-13",
+      "status": "failed",
+      "durationMs": 19,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 409 Received: 200"
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-14 PUT non-existent patient → expected 404 (not 500)",
+      "id": "TC-BP-API-14",
+      "status": "failed",
+      "durationMs": 126,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 404 Received: 500"
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-15 DELETE non-existent patient → expected 404, not a success message",
+      "id": "TC-BP-API-15",
+      "status": "failed",
+      "durationMs": 92,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 404 Received: 200"
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-16 PUT with an invalid e-mail → expected 400; stored e-mail unchanged",
+      "id": "TC-BP-API-16",
+      "status": "failed",
+      "durationMs": 15,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 400 Received: 200"
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-17 PUT with a partial body leaves the other fields intact",
+      "id": "TC-BP-API-17",
+      "status": "passed",
+      "durationMs": 60,
+      "error": ""
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-18 non-numeric id (/api/patients/abc) → expected 400 or 404 (not 500)",
+      "id": "TC-BP-API-18",
+      "status": "failed",
+      "durationMs": 9,
+      "error": "Error: expect(received).toContain(expected) // indexOf  Expected value: 500 Received array: [400, 404]"
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-19 a failed write must not leak database internals in the response",
+      "id": "TC-BP-API-19",
+      "status": "failed",
+      "durationMs": 13,
+      "error": "Error: expect(received).not.toMatch(expected)  Expected pattern: not /Data too long|column|SequelizeDatabaseError|ER_/i Received string:      \"{\\\"error\\\":\\\"Data too long for column 'name' at row 1\\\"}\""
+    },
+    {
+      "project": "api",
+      "file": "api/bypass-api.spec.ts",
+      "title": "TC-BP-API-20 oversized body (> 100 kB JSON limit) → expected 413, not 500",
+      "id": "TC-BP-API-20",
+      "status": "failed",
+      "durationMs": 9,
+      "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 413 Received: 500"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.next/
+.logs/
+*.log
+.DS_Store
+e2e-tests/test-results/
+e2e-tests/reports/html/
+e2e-tests/.auth/
+e2e-tests/playwright-report/

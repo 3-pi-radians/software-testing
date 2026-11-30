@@ -1,0 +1,20 @@
+{
+  "name": "mediconnect-e2e-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright end-to-end, bypass, session-data and network-failure tests for MediConnect",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium --project=api",
+    "test:api": "playwright test --project=api",
+    "report": "playwright show-report reports/html",
+    "summary": "node scripts/summarize.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/node": "^20.14.10",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.10.1"
+  }
+}
